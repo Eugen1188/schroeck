@@ -11,7 +11,33 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/bewertungen.js" defer></script>
   <script src="js/main.js" defer></script>
+
+  <!-- Strukturierte Daten für Google (lokales Unternehmen) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Plumber",
+    "name": "Schröck Rohrreinigung",
+    "description": "Rohr- und Kanalreinigung, Kamera-Inspektion, 24-Stunden-Notdienst",
+    "telephone": "+49 177 3396020",
+    "founder": "Özgür Yildirim",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Nordring 7",
+      "postalCode": "76344",
+      "addressLocality": "Eggenstein-Leopoldshafen",
+      "addressCountry": "DE"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "00:00",
+      "closes": "23:59"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -31,6 +57,7 @@
           <li><a href="#leistungen">Leistungen</a></li>
           <li><a href="#ablauf">Ablauf</a></li>
           <li><a href="#preise">Preise</a></li>
+          <li><a href="#ueber">Über uns</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
       </nav>
@@ -56,11 +83,11 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
 
       <div class="hero__text">
-        <p class="hero__kicker">Rohr- und Kanalreinigung</p>
+        <p class="hero__kicker">Rohr- und Kanalreinigung aus Eggenstein-Leopoldshafen</p>
         <h1 class="hero__title" id="hero-title">Freie Rohre.<br>Klare Preise.</h1>
         <p class="hero__lead">
           Verstopfte Abflüsse, Toiletten und Kanäle reinigen wir mit Hochdruck.
-          Mit der Kamera finden wir die Ursache, statt zu raten – und Sie kennen den Preis, bevor wir anfangen.
+          Mit der Kamera finden wir die Ursache, statt zu raten. Und unsere Preise kennen Sie, bevor wir kommen.
         </p>
 
         <div class="hero__actions">
@@ -130,6 +157,248 @@
       </figure>
 
     </section>
+
+    <!-- ============ ZUSAGEN / SICHERHEIT ============ -->
+    <section class="section section--mist" id="sicher" aria-labelledby="sicher-title">
+      <div class="container">
+        <div class="section__head section__head--split">
+          <h2 class="section__title" id="sicher-title">Sicher beauftragen</h2>
+          <p class="section__intro">
+            In der Rohrreinigung gibt es leider viele Anbieter ohne echten Firmensitz, die den Preis erst vor Ort nennen.
+            Bei uns wissen Sie vorher, wer kommt und was es kostet.
+          </p>
+        </div>
+
+        <!-- Zusagen des Betriebs. Bewusst keine erfundenen Prüfsiegel: nur, was sich belegen lässt. -->
+        <ul class="seals">
+          <li class="seal">
+            <svg class="seal__mark" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" class="seal__ring"/>
+              <circle cx="60" cy="60" r="47" class="seal__ring seal__ring--inner"/>
+              <path class="seal__icon" d="M40 72V52l20-14 20 14v20H66V60H54v12z"/>
+            </svg>
+            <h3 class="seal__title">Echter Betrieb</h3>
+            <p class="seal__text">Inhaber Özgür Yildirim, Nordring&nbsp;7 in Eggenstein-Leopoldshafen</p>
+          </li>
+          <li class="seal">
+            <svg class="seal__mark" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" class="seal__ring"/>
+              <circle cx="60" cy="60" r="47" class="seal__ring seal__ring--inner"/>
+              <path class="seal__icon" d="M44 38h24l10 10v34H44zM52 56h18M52 64h18M52 72h10"/>
+            </svg>
+            <h3 class="seal__title">Offene Preise</h3>
+            <p class="seal__text">Alle Stunden- und Pauschalpreise stehen auf dieser Seite</p>
+          </li>
+          <li class="seal">
+            <svg class="seal__mark" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" class="seal__ring"/>
+              <circle cx="60" cy="60" r="47" class="seal__ring seal__ring--inner"/>
+              <circle class="seal__icon" cx="60" cy="60" r="16"/>
+              <circle class="seal__icon" cx="60" cy="60" r="6"/>
+              <path class="seal__icon" d="M32 60h12M76 60h12"/>
+            </svg>
+            <h3 class="seal__title">Ursache sichtbar</h3>
+            <p class="seal__text">Die Rohrkamera zeigt das Problem, ohne Wände aufzustemmen</p>
+          </li>
+          <li class="seal">
+            <svg class="seal__mark" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" class="seal__ring"/>
+              <circle cx="60" cy="60" r="47" class="seal__ring seal__ring--inner"/>
+              <circle class="seal__icon" cx="60" cy="60" r="20"/>
+              <path class="seal__icon" d="M60 48v12l8 6"/>
+            </svg>
+            <h3 class="seal__title">Rund um die Uhr</h3>
+            <p class="seal__text">Erreichbar an allen Tagen, auch am Wochenende und an Feiertagen</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ LEISTUNGEN ============ -->
+    <section class="section" id="leistungen" aria-labelledby="leistungen-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="leistungen-title">Was wir machen</h2>
+        </div>
+
+        <ul class="services">
+          <li class="service">
+            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h20a6 6 0 0 1 6 6v20M8 22h14a4 4 0 0 1 4 4v14"/><path d="M38 8l-4 6M42 14l-6 2"/></svg>
+            <h3 class="service__title">Akute Rohrreinigung</h3>
+            <p class="service__text">Verstopfter Abfluss in Küche, Bad, WC oder im Hauptkanal: Wir machen ihn wieder frei.</p>
+          </li>
+          <li class="service">
+            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18h40M4 30h40"/><path d="M12 24h6M24 24h6M36 24h4"/></svg>
+            <h3 class="service__title">Kanalreinigung und Spülung</h3>
+            <p class="service__text">Gründliche Reinigung von Abwasserleitungen mit Hochdruck, damit es gar nicht erst zu Schäden kommt.</p>
+          </li>
+          <li class="service">
+            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3"/></svg>
+            <h3 class="service__title">Kamera-Inspektion</h3>
+            <p class="service__text">Mit der Rohrkamera finden wir die Ursache, ohne Wände aufzustemmen.</p>
+          </li>
+          <li class="service">
+            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36l-4 8H10z"/><path d="M34 22v18"/><path d="M14 30l2 4M20 30l2 4"/></svg>
+            <h3 class="service__title">Regenrinnenreinigung</h3>
+            <p class="service__text">Freie Rinnen und Fallrohre schützen das Gebäude vor Feuchtigkeitsschäden.</p>
+          </li>
+          <li class="service">
+            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6v14a10 10 0 0 0 20 0v-4"/><path d="M34 16V6"/><path d="M24 30v12"/></svg>
+            <h3 class="service__title">Geruchsverschluss reinigen</h3>
+            <p class="service__text">Wir reinigen Siphons fachgerecht, damit unangenehme Gerüche verschwinden.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ABLAUF ============ -->
+    <section class="section section--mist" id="ablauf" aria-labelledby="ablauf-title">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title" id="ablauf-title">So läuft ein Einsatz ab</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <h3 class="step__title">Sie rufen an</h3>
+            <p class="step__text">Sie schildern kurz, was los ist. Wir sagen Ihnen, wann wir da sein können.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Ursache finden</h3>
+            <p class="step__text">Vor Ort schauen wir uns die Leitung an, bei Bedarf mit der Kamera.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Rohr reinigen</h3>
+            <p class="step__text">Mit Maschine oder Hochdruck machen wir die Leitung wieder frei.</p>
+          </li>
+          <li class="step">
+            <h3 class="step__title">Abrechnen</h3>
+            <p class="step__text">Nach tatsächlichem Aufwand, zu den Preisen, die hier auf der Seite stehen.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PREISE ============ -->
+    <section class="section" id="preise" aria-labelledby="preise-title">
+      <div class="container prices">
+        <div class="prices__head">
+          <h2 class="section__title" id="preise-title">Preise</h2>
+          <p class="section__intro">
+            Abgerechnet wird nach tatsächlichem Aufwand und den Geräten, die wir wirklich brauchen.
+          </p>
+          <!-- TODO vor Livegang: mit Inhaber klären, ob Endpreise inkl. MwSt. oder Kleinunternehmer (§ 19 UStG) und Hinweis ergänzen -->
+          <p class="prices__stand">Stand: 2.&nbsp;August 2026</p>
+        </div>
+
+        <div class="prices__body">
+          <table class="price-table">
+            <caption class="visually-hidden">Preise Rohr- und Kanalreinigung</caption>
+            <tbody>
+              <tr><th scope="row">Arbeitszeit Rohrreinigung</th><td>80,00&nbsp;€ <span>pro Stunde</span></td></tr>
+              <tr><th scope="row">Maschine und Hochdruckreiniger</th><td>30,00&nbsp;€ <span>pauschal</span></td></tr>
+              <tr><th scope="row">Kamera-Inspektion (TV)</th><td>80,00&nbsp;€ <span>pauschal</span></td></tr>
+              <tr><th scope="row">An- und Abfahrt</th><td>30,00&nbsp;€ <span>pauschal</span></td></tr>
+            </tbody>
+          </table>
+
+          <div class="price-example">
+            <h3 class="price-example__title">Beispielrechnung</h3>
+            <p class="price-example__text">Verstopfter Abfluss, eine Stunde Arbeit mit Maschine:</p>
+            <dl class="price-example__list">
+              <div><dt>1 Stunde Arbeitszeit</dt><dd>80,00&nbsp;€</dd></div>
+              <div><dt>Maschinenpauschale</dt><dd>30,00&nbsp;€</dd></div>
+              <div><dt>An- und Abfahrt</dt><dd>30,00&nbsp;€</dd></div>
+              <div class="price-example__sum"><dt>Zusammen</dt><dd>140,00&nbsp;€</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÜBER UNS ============ -->
+    <section class="section section--mist" id="ueber" aria-labelledby="ueber-title">
+      <div class="container about">
+        <!-- Foto folgt: Inhaber in Arbeitskleidung mit Firmenwagen. Dann das <div class="about__placeholder"> ersetzen durch
+             <img src="assets/img/inhaber.webp" alt="Özgür Yildirim vor dem Firmenwagen" width="800" height="1000" loading="lazy"> -->
+        <figure class="about__photo">
+          <div class="about__placeholder" role="img" aria-label="Platzhalter: Foto des Inhabers folgt">
+            <span>Foto folgt</span>
+          </div>
+        </figure>
+
+        <div class="about__text">
+          <h2 class="section__title" id="ueber-title">Wer zu Ihnen kommt</h2>
+          <p class="about__lead">
+            Schröck ist ein inhabergeführter Betrieb aus Eggenstein-Leopoldshafen. Inhaber ist Özgür Yildirim.
+          </p>
+          <p>
+            Wenn Sie anrufen, landen Sie nicht bei einer Vermittlungs-Hotline, sondern direkt beim Betrieb.
+            Die Adresse steht im Impressum, die Preise stehen auf dieser Seite. So können Sie vorher prüfen, wen Sie ins Haus holen.
+          </p>
+          <dl class="about__facts">
+            <div><dt>Inhaber</dt><dd>Özgür Yildirim</dd></div>
+            <div><dt>Firmensitz</dt><dd>Nordring 7, 76344 Eggenstein-Leopoldshafen</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BEWERTUNGEN ============
+         Bleibt unsichtbar, bis in js/bewertungen.js echte Bewertungen eingetragen sind. -->
+    <section class="section" id="bewertungen" aria-labelledby="bewertungen-title" hidden>
+      <div class="container">
+        <div class="section__head section__head--split">
+          <h2 class="section__title" id="bewertungen-title">Was Kunden sagen</h2>
+          <p class="section__intro" id="bewertungen-quelle"></p>
+        </div>
+        <ul class="reviews" id="bewertungen-liste"></ul>
+      </div>
+    </section>
+
+    <!-- ============ KONTAKT ============ -->
+    <section class="contact" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container contact__grid">
+        <div>
+          <h2 class="contact__title" id="kontakt-title">Abfluss dicht?<br>Rufen Sie an.</h2>
+          <a class="contact__phone" href="tel:+491773396020">0177 3396020</a>
+          <p class="contact__hint"><span class="status-dot" aria-hidden="true"></span>24 Stunden erreichbar, 7 Tage die Woche</p>
+        </div>
+
+        <dl class="contact__details">
+          <div>
+            <dt>Adresse</dt>
+            <dd>Schröck Rohrreinigung<br>Nordring 7<br>76344 Eggenstein-Leopoldshafen</dd>
+          </div>
+          <div>
+            <dt>Telefon</dt>
+            <dd><a href="tel:+491773396020">0177 3396020</a></dd>
+          </div>
+          <div>
+            <dt>Anfahrt</dt>
+            <!-- externer Link statt eingebetteter Karte: keine Daten an Google, solange niemand klickt -->
+            <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Nordring+7%2C+76344+Eggenstein-Leopoldshafen" target="_blank" rel="noopener">Route in Google Maps öffnen</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Schröck Rohrreinigung, Inhaber Özgür Yildirim</p>
+      <ul class="footer__links">
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Anruf-Leiste unten auf dem Handy, erscheint nach dem Startbereich -->
+  <a class="callbar" href="tel:+491773396020" aria-hidden="true" tabindex="-1">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    Jetzt anrufen: 0177 3396020
+  </a>
 </body>
 </html>

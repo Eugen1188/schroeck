@@ -150,3 +150,85 @@
   }
   requestAnimationFrame(frame);
 })();
+
+/* ---------------------------------------------------------
+   3) Bewertungen aus js/bewertungen.js anzeigen
+   Leere Liste → Abschnitt bleibt versteckt.
+   Mit ?vorschau=bewertungen in der Adresse sieht man das Layout
+   mit deutlich markierten Platzhaltern (nur zum Gestalten).
+   --------------------------------------------------------- */
+(function () {
+  const section = document.getElementById('bewertungen');
+  const list = document.getElementById('bewertungen-liste');
+  const source = document.getElementById('bewertungen-quelle');
+  const data = window.BEWERTUNGEN || { liste: [] };
+  const preview = new URLSearchParams(location.search).get('vorschau') === 'bewertungen';
+
+  let items = data.liste || [];
+  if (!items.length && preview) {
+    items = [1, 2, 3].map(function () {
+      return { platzhalter: true, sterne: 5, text: 'Platzhalter: Hier steht später eine echte Kundenbewertung.', name: 'Name', datum: 'Datum', quelle: 'Quelle' };
+    });
+  }
+  if (!items.length) return;
+
+  const star = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg>';
+
+  // Text sicher einsetzen: textContent statt innerHTML für Inhalte von außen
+  items.forEach(function (r) {
+    const li = document.createElement('li');
+    li.className = 'review' + (r.platzhalter ? ' review--placeholder' : '');
+
+    const stars = document.createElement('div');
+    stars.className = 'review__stars';
+    stars.setAttribute('aria-label', r.sterne + ' von 5 Sternen');
+    for (let i = 1; i <= 5; i++) {
+      const s = document.createElement('span');
+      s.innerHTML = star;
+      if (i > r.sterne) s.className = 'is-empty';
+      stars.appendChild(s);
+    }
+
+    const text = document.createElement('p');
+    text.className = 'review__text';
+    text.textContent = '„' + r.text + '“';
+
+    const meta = document.createElement('p');
+    meta.className = 'review__meta';
+    const name = document.createElement('strong');
+    name.textContent = r.name;
+    meta.appendChild(name);
+    meta.appendChild(document.createTextNode(', ' + r.datum + ', ' + r.quelle));
+
+    li.append(stars, text, meta);
+    list.appendChild(li);
+  });
+
+  if (data.quelle) {
+    source.textContent = data.quelle + (data.link ? ' ' : '');
+    if (data.link) {
+      const a = document.createElement('a');
+      a.href = data.link; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = 'Alle Bewertungen ansehen';
+      source.appendChild(a);
+    }
+  }
+  section.hidden = false;
+})();
+
+/* ---------------------------------------------------------
+   4) Anruf-Leiste unten (nur Handy, per CSS): erscheint, sobald
+   der Startbereich aus dem Bild ist, und verschwindet beim Kontakt-Abschnitt.
+   --------------------------------------------------------- */
+(function () {
+  const bar = document.querySelector('.callbar');
+  const hero = document.querySelector('.hero');
+  const contact = document.getElementById('kontakt');
+  if (!bar || !('IntersectionObserver' in window)) return;
+
+  let heroVisible = true, contactVisible = false;
+  function update() { bar.classList.toggle('is-visible', !heroVisible && !contactVisible); }
+
+  new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(hero);
+  new IntersectionObserver(function (e) { contactVisible = e[0].isIntersecting; update(); }).observe(contact);
+})();

@@ -40,8 +40,22 @@ python3 -m http.server 8000
 
 ## Stand
 
-- [x] Header: Navigation (sticky), Telefon, mobiles Menü
-- [x] Hero mit Kamerablick, Anruf-Button und Preisen
-- [ ] Foto Inhaber in Arbeitskleidung + Firmenwagen (eigener Abschnitt, z. B. „Über mich")
-- [ ] Abschnitte Leistungen, Ablauf, Preise, Kontakt
-- [ ] Impressum, Datenschutz
+- [x] Header, Hero mit Kamerablick
+- [x] Sicher beauftragen (Zusagen statt erfundener Siegel)
+- [x] Leistungen, Ablauf, Preise mit Beispielrechnung, Über uns, Kontakt, Footer
+- [x] Anruf-Leiste unten auf dem Handy
+- [x] Impressum und Datenschutz (gelb markierte Lücken füllen!)
+- [ ] Foto Inhaber (Platzhalter in „Über uns")
+- [ ] Echte Bewertungen in `js/bewertungen.js` eintragen
+- [ ] MwSt.-Hinweis bei den Preisen, E-Mail-Adresse
+
+## Bewertungen eintragen
+
+In `js/bewertungen.js` die Liste füllen. Ist sie leer, bleibt der Abschnitt unsichtbar.
+Layout ohne Daten ansehen: `index.html?vorschau=bewertungen`.
+Nur echte Bewertungen übernehmen, Text unverändert, mit Quelle.
+
+## Foto einsetzen
+
+In `index.html` im Abschnitt „Über uns" das `<div class="about__placeholder">` durch ein `<img>` ersetzen
+(Beispiel steht als Kommentar direkt darüber). Format 4:5, z. B. 800 × 1000 px als WebP.
