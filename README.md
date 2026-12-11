@@ -1,4 +1,4 @@
-# Schröck Rohrreinigung & Hausmeisterservice – Website
+# Schröck Rohrreinigung – Website
 
 Neue einseitige Firmenwebsite. Ersetzt die bisherige Jimdo-Seite
 (schrock-rohrreinigung-and-hausmeisterservice.jimdosite.com).
@@ -30,25 +30,18 @@ python3 -m http.server 8000
 
 ## Gestaltung
 
-- Farben aus dem Logo: Navy `#094776`, Grün `#489439`, Wasser `#2a86c8`
-- Hintergrund: kühles Fliesenweiß mit dezentem Fugenraster
-- Erkennungszeichen: das **Ö aus dem Logo als Fotorahmen** (Rohrring mit Muffen,
-  Wasser und Umlautpunkten). Beim Laden wird der Ring einmal gezogen und das
-  Wasser steigt – bei „Bewegung reduzieren" im System entfällt die Animation.
+- Leistung: nur noch Rohr- und Kanalreinigung (Hausmeister- und Reinigungsservice entfallen)
+- Logo im Header als Wortmarke ohne Unterzeile, weil die Unterzeile „& Hausmeisterservice" nicht mehr stimmt
+- Farben aus dem Logo: Navy `#094776` (Hauptfarbe), Grün `#489439` nur als Akzent
+- Schrift: Instrument Sans (Überschriften leicht schmal geschnitten)
+- Erkennungszeichen: **Blick einer Inspektionskamera ins Rohr** (per JS gezeichnet).
+  Beim Laden fährt die Kamera einmal vorwärts, der Meterzähler läuft mit.
+  Bei „Bewegung reduzieren" im System steht das Bild still.
 
 ## Stand
 
-- [x] Header: Notdienst-Leiste, Navigation (sticky), mobiles Menü
-- [x] Hero mit Telefon-Button und Preisen
-- [ ] Foto Inhaber in Arbeitskleidung + Firmenwagen (Platzhalter im Ö-Rahmen)
-- [ ] Abschnitte Rohrreinigung, Hausmeisterservice, Preise, Kontakt
+- [x] Header: Navigation (sticky), Telefon, mobiles Menü
+- [x] Hero mit Kamerablick, Anruf-Button und Preisen
+- [ ] Foto Inhaber in Arbeitskleidung + Firmenwagen (eigener Abschnitt, z. B. „Über mich")
+- [ ] Abschnitte Leistungen, Ablauf, Preise, Kontakt
 - [ ] Impressum, Datenschutz
-
-## Foto einsetzen
-
-In `index.html` die Gruppe `<g class="pipe-o__placeholder">…</g>` ersetzen durch:
-
-```html
-<image href="assets/img/inhaber.webp" x="57" y="127" width="286" height="286"
-       preserveAspectRatio="xMidYMid slice"/>
-```
