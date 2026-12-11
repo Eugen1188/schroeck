@@ -3,16 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Schröck Rohrreinigung – Rohr- und Kanalreinigung mit 24-Stunden-Notdienst</title>
-  <meta name="description" content="Verstopfte Abflüsse, Toiletten und Kanäle: Rohr- und Kanalreinigung mit Hochdruck und Kamera-Inspektion. Notdienst rund um die Uhr: 0177 3396020.">
+  <title>Rohrreinigung Eggenstein-Leopoldshafen – 24-h-Notdienst | Schröck</title>
+  <meta name="description" content="Rohr- und Kanalreinigung aus Eggenstein-Leopoldshafen: verstopfte Abflüsse, Toiletten und Kanäle, Kamera-Inspektion. Notdienst rund um die Uhr, feste Preise ab 80 € pro Stunde. Tel. 0177 3396020.">
+  <!-- TODO nach Domain-Kauf: DOMAIN ersetzen und die drei Zeilen einkommentieren
+  <link rel="canonical" href="https://DOMAIN/">
+  <meta property="og:url" content="https://DOMAIN/">
+  <meta property="og:image" content="https://DOMAIN/assets/img/og-bild.jpg">
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Schröck Rohrreinigung">
+  <meta property="og:title" content="Rohrreinigung Eggenstein-Leopoldshafen – Schröck">
+  <meta property="og:description" content="Verstopfter Abfluss? Notdienst rund um die Uhr, Kamera-Inspektion, feste Preise. Tel. 0177 3396020.">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
 
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/bewertungen.js" defer></script>
+  <script src="js/google-bewertungen.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/rohr-animation.js" defer></script>
 
   <!-- Strukturierte Daten für Google (lokales Unternehmen) -->
   <script type="application/ld+json">
@@ -21,6 +33,15 @@
     "@type": "Plumber",
     "name": "Schröck Rohrreinigung",
     "description": "Rohr- und Kanalreinigung, Kamera-Inspektion, 24-Stunden-Notdienst",
+    "image": "assets/img/logo-wortmarke.png",
+    "priceRange": "ab 80 € pro Stunde",
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rohrreinigung" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kanalreinigung und Spülung" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kamera-Inspektion (TV-Inspektion)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Regenrinnenreinigung" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Geruchsverschluss-Reinigung" } }
+    ],
     "telephone": "+49 177 3396020",
     "founder": "Özgür Yildirim",
     "address": {
@@ -43,13 +64,11 @@
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
   <!-- ============ HEADER ============ -->
-  <header class="nav">
+  <header class="nav nav--dark">
     <div class="nav__inner">
       <a class="nav__logo" href="#top" aria-label="Schröck Rohrreinigung, zur Startseite">
-        <picture>
-          <source srcset="assets/img/logo-wortmarke.webp" type="image/webp">
-          <img src="assets/img/logo-wortmarke.png" alt="Schröck" width="600" height="146">
-        </picture>
+        <img class="nav__logo-light" src="assets/img/logo-wortmarke-weiss.png" alt="Schröck" width="600" height="146">
+        <img class="nav__logo-dark" src="assets/img/logo-wortmarke.png" alt="" width="600" height="146">
       </a>
 
       <nav class="nav__menu" id="hauptmenue" aria-label="Hauptnavigation">
@@ -58,6 +77,7 @@
           <li><a href="#ablauf">Ablauf</a></li>
           <li><a href="#preise">Preise</a></li>
           <li><a href="#ueber">Über uns</a></li>
+          <li><a href="#fragen">Fragen</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
       </nav>
@@ -81,81 +101,44 @@
   <!-- ============ HERO ============ -->
   <main id="inhalt">
     <section class="hero" id="top" aria-labelledby="hero-title">
-
-      <div class="hero__text">
-        <p class="hero__kicker">Rohr- und Kanalreinigung aus Eggenstein-Leopoldshafen</p>
-        <h1 class="hero__title" id="hero-title">Freie Rohre.<br>Klare Preise.</h1>
-        <p class="hero__lead">
-          Verstopfte Abflüsse, Toiletten und Kanäle reinigen wir mit Hochdruck.
-          Mit der Kamera finden wir die Ursache, statt zu raten. Und unsere Preise kennen Sie, bevor wir kommen.
-        </p>
-
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="tel:+491773396020">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-            0177 3396020 anrufen
-          </a>
-          <a class="btn btn--text" href="#preise">Preise ansehen</a>
+      <div class="container hero__inner">
+        <h1 class="hero__kicker" id="hero-title">Rohrreinigung und Kanalreinigung in Eggenstein-Leopoldshafen</h1>
+        <p class="hero__title">Freie Rohre.<br>Klare Preise.</p>
+        <div class="hero__row">
+          <p class="hero__lead">
+            Verstopfte Abflüsse, Toiletten und Kanäle reinigen wir mit Hochdruck. Mit der Kamera finden wir die Ursache,
+            statt zu raten. Unsere Preise kennen Sie, bevor wir kommen.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--light" href="tel:+491773396020">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+              0177 3396020 anrufen
+            </a>
+            <a class="btn btn--text btn--text-light" href="#preise">Preise ansehen</a>
+          </div>
         </div>
-
-        <!-- Preise laut bisheriger Website, Stand 02.08.2026 -->
-        <dl class="hero__facts">
-          <div>
-            <dt>Notdienst</dt>
-            <dd>Rund um die Uhr, 7&nbsp;Tage</dd>
-          </div>
-          <div>
-            <dt>Arbeitsstunde</dt>
-            <dd>80&nbsp;€, Anfahrt 30&nbsp;€</dd>
-          </div>
-          <div>
-            <dt>Kamera-Inspektion</dt>
-            <dd>Pauschal 80&nbsp;€</dd>
-          </div>
-        </dl>
+        <a class="g-badge" id="g-badge" href="#bewertungen" hidden></a>
       </div>
 
-      <!-- Kamerablick ins Rohr: wird per JS gezeichnet (js/main.js), fährt beim Laden einmal vorwärts -->
-      <figure class="hero__camera" aria-label="Illustration: Blick einer Inspektionskamera in ein Abwasserrohr">
-        <svg class="tunnel" id="tunnel" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <radialGradient id="wall" cx="50%" cy="46%" r="70%">
-              <stop offset="0" stop-color="#01070d"/>
-              <stop offset=".18" stop-color="#05182a"/>
-              <stop offset=".55" stop-color="#123a57"/>
-              <stop offset="1" stop-color="#2d5d7c"/>
-            </radialGradient>
-            <linearGradient id="waterFill" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stop-color="#2a86c8" stop-opacity=".55"/>
-              <stop offset=".7" stop-color="#0d3b5e" stop-opacity=".75"/>
-              <stop offset="1" stop-color="#03111d" stop-opacity=".95"/>
-            </linearGradient>
-            <radialGradient id="vignette" cx="50%" cy="50%" r="75%">
-              <stop offset=".55" stop-color="#000" stop-opacity="0"/>
-              <stop offset="1" stop-color="#000" stop-opacity=".55"/>
-            </radialGradient>
-            <filter id="grain">
-              <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
-              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0"/>
-            </filter>
-          </defs>
-          <rect width="800" height="900" fill="url(#wall)"/>
-          <g id="rings"></g>
-          <path id="water" fill="url(#waterFill)"/>
-          <g id="waterLines"></g>
-          <rect width="800" height="900" fill="url(#vignette)"/>
-          <rect width="800" height="900" filter="url(#grain)" opacity=".07"/>
-        </svg>
-
-        <!-- Einblendung wie bei einer echten Inspektionskamera -->
-        <div class="hud" aria-hidden="true">
-          <span class="hud__tag"><span class="status-dot"></span>Kamera-Inspektion</span>
-          <span class="hud__cross"></span>
-          <span class="hud__meter"><small>Strecke</small><strong id="meter">0,00 m</strong></span>
-          <span class="hud__size"><small>Rohr</small><strong>DN 150</strong></span>
-        </div>
+      <!-- Hauptanimation: Rohr im Längsschnitt wird mit der Hochdruckdüse frei gespült (js/rohr-animation.js) -->
+      <figure class="pipe-stage" aria-label="Animation: Eine Hochdruckdüse spült eine Verstopfung im Rohr frei, danach fließt das Wasser wieder.">
+        <canvas class="pipe-stage__canvas" id="pipe-canvas"></canvas>
+        <ol class="pipe-stage__steps" aria-hidden="true">
+          <li data-step="0">Verstopfung</li>
+          <li data-step="1">Hochdruckdüse</li>
+          <li data-step="2">Rohr frei</li>
+        </ol>
+        <button class="pipe-stage__replay" type="button" hidden>Nochmal ansehen</button>
       </figure>
 
+      <div class="container">
+        <dl class="hero__facts">
+          <div><dt>Notdienst</dt><dd>Rund um die Uhr, 7&nbsp;Tage</dd></div>
+          <div><dt>Arbeitsstunde</dt><dd>80&nbsp;€, Anfahrt 30&nbsp;€</dd></div>
+          <div><dt>Kamera-Inspektion</dt><dd>Pauschal 80&nbsp;€</dd></div>
+          <div><dt>Firmensitz</dt><dd>Eggenstein-Leopoldshafen</dd></div>
+        </dl>
+      </div>
     </section>
 
     <!-- ============ ZUSAGEN / SICHERHEIT ============ -->
@@ -345,14 +328,69 @@
     </section>
 
     <!-- ============ BEWERTUNGEN ============
-         Bleibt unsichtbar, bis in js/bewertungen.js echte Bewertungen eingetragen sind. -->
-    <section class="section" id="bewertungen" aria-labelledby="bewertungen-title" hidden>
+         Live von Google über server/bewertungen.mjs. Ohne Daten bleibt der Abschnitt unsichtbar. -->
+    <section class="section reviews-section" id="bewertungen" aria-labelledby="bewertungen-title" hidden>
       <div class="container">
-        <div class="section__head section__head--split">
+        <div class="reviews-head">
           <h2 class="section__title" id="bewertungen-title">Was Kunden sagen</h2>
-          <p class="section__intro" id="bewertungen-quelle"></p>
+          <a class="g-summary" id="g-summary" target="_blank" rel="noopener"></a>
         </div>
-        <ul class="reviews" id="bewertungen-liste"></ul>
+
+        <div class="carousel" id="g-carousel" role="region" aria-roledescription="Karussell" aria-label="Google-Bewertungen">
+          <ul class="carousel__track" id="g-track"></ul>
+          <div class="carousel__controls">
+            <button class="carousel__btn" type="button" data-dir="-1" aria-label="Vorherige Bewertung">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="carousel__btn" type="button" data-dir="1" aria-label="Nächste Bewertung">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="reviews-note">
+          Bewertungen von Google, sortiert nach Relevanz. Google stellt bis zu fünf Rezensionen zur Anzeige bereit.
+          <a id="g-all" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ HÄUFIGE FRAGEN ============ -->
+    <section class="section section--mist" id="fragen" aria-labelledby="fragen-title">
+      <div class="container faq">
+        <h2 class="section__title" id="fragen-title">Häufige Fragen</h2>
+        <div class="faq__list">
+          <details>
+            <summary>Was kostet eine Rohrreinigung?</summary>
+            <p>
+              Die Arbeitszeit kostet 80&nbsp;€ pro Stunde. Dazu kommen je 30&nbsp;€ Pauschale für die Maschine bzw. den
+              Hochdruckreiniger und für die An- und Abfahrt. Ein verstopfter Abfluss, der in einer Stunde mit der Maschine
+              frei ist, kostet also 140&nbsp;€. Abgerechnet wird nach tatsächlichem Aufwand.
+            </p>
+          </details>
+          <details>
+            <summary>Sind Sie auch nachts und am Wochenende erreichbar?</summary>
+            <p>Ja. Unser Notdienst ist rund um die Uhr erreichbar, an allen sieben Tagen und auch an Feiertagen: <a href="tel:+491773396020">0177&nbsp;3396020</a>.</p>
+          </details>
+          <details>
+            <summary>Muss für die Kamera-Inspektion etwas aufgestemmt werden?</summary>
+            <p>Nein. Die Kamera wird durch die Leitung geschoben, so sehen wir die Ursache, ohne Wände oder Böden zu öffnen. Die Kamera-Inspektion kostet pauschal 80&nbsp;€.</p>
+          </details>
+          <details>
+            <summary>Was kann ich tun, bis Sie da sind?</summary>
+            <p>
+              Lassen Sie kein Wasser mehr in den verstopften Abfluss laufen und räumen Sie den Bereich darum frei.
+              Bitte keinen chemischen Abflussreiniger nachkippen: Er kann Rohre angreifen und ist beim anschließenden Reinigen gefährlich.
+            </p>
+          </details>
+          <details>
+            <summary>Woran erkenne ich einen seriösen Rohrreiniger?</summary>
+            <p>
+              An einer echten Firmenadresse im Impressum, an Preisen, die vorher feststehen, und an einer ordentlichen Rechnung.
+              Seien Sie vorsichtig, wenn am Telefon kein Preis genannt wird oder eine Firma nur über eine Hotline ohne Adresse erreichbar ist.
+            </p>
+          </details>
+        </div>
       </div>
     </section>
 

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO nach Domain-Kauf: DOMAIN ersetzen
+Sitemap: https://DOMAIN/sitemap.xml
