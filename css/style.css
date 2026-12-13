@@ -196,7 +196,8 @@ h1, h2, h3 { margin: 0; }
   content: ""; position: absolute; inset: 0;
   background:
     linear-gradient(90deg, rgba(4, 26, 44, .94) 0%, rgba(4, 26, 44, .8) 34%, rgba(4, 26, 44, .25) 68%, rgba(4, 26, 44, .1) 100%),
-    linear-gradient(0deg, rgba(4, 26, 44, .95) 0%, rgba(4, 26, 44, 0) 42%);
+    linear-gradient(0deg, rgba(4, 26, 44, .95) 0%, rgba(4, 26, 44, 0) 42%),
+    linear-gradient(180deg, rgba(4, 26, 44, .7) 0%, rgba(4, 26, 44, 0) 24%);   /* Navigation lesbar halten */
 }
 .hero__media .ph-tag { left: auto; right: var(--gutter); top: calc(var(--nav-h) + 1rem); }
 
