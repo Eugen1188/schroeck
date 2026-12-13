@@ -633,3 +633,19 @@ h1, h2, h3 { margin: 0; }
 /* Logo und Inhalt bündig: gleiche Breite für Navigation und Inhalt */
 :root { --container: 1400px; }
 .nav__inner { max-width: var(--container); }
+
+/* Startbild mit zwei Fassungen (<picture>): Desktop-Breitbild füllt die ganze Fläche */
+.hero__media picture { display: block; width: 100%; height: 100%; }
+@media (min-width: 961px) {
+  .hero__media { width: 100%; }
+  .hero__media img { object-position: right center; }
+  .hero__media::after {
+    background:
+      linear-gradient(90deg, rgba(7, 22, 42, .92) 0%, rgba(7, 22, 42, .78) 30%, rgba(7, 22, 42, .3) 52%, rgba(7, 22, 42, 0) 70%),
+      linear-gradient(0deg, rgba(7, 22, 42, .85) 0%, rgba(7, 22, 42, 0) 30%),
+      linear-gradient(180deg, rgba(7, 22, 42, .65) 0%, rgba(7, 22, 42, 0) 22%);
+  }
+}
+@media (max-width: 960px) {
+  .hero__media img { object-position: 50% 45%; }
+}

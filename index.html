@@ -114,7 +114,11 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <!-- PLATZHALTER (aus KI-Entwurf): später echtes, KI-bearbeitetes Foto – Inhaber am Schacht, beschrifteter Wagen, Abendlicht -->
       <figure class="hero__media">
-        <img src="assets/img/foto/hero-abend-platzhalter.webp" alt="" width="1340" height="920" fetchpriority="high">
+        <!-- Zwei Bildfassungen: Handy (4:3) und Desktop (Breitbild). Der Browser lädt nur die passende. -->
+        <picture>
+          <source media="(max-width: 960px)" srcset="assets/img/foto/hero-mobil.webp" width="1140" height="855">
+          <img src="assets/img/foto/hero-desktop.webp" alt="" width="2400" height="1000" fetchpriority="high">
+        </picture>
         <span class="ph-tag">Platzhalterbild</span>
       </figure>
 

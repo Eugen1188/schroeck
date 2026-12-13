@@ -44,7 +44,8 @@ Sie stammen aus Hersteller- und KI-Bildern und werden durch echte Fotos des Betr
 
 | Datei | Wo | Ersetzen durch |
 |---|---|---|
-| `hero-abend-platzhalter.webp` | Startbereich | Inhaber am Schacht, beschrifteter Wagen, Abendlicht (aus KI-Entwurf übernommen) |
+| `hero-desktop.webp` (2400 × 1000) | Startbereich Desktop | Breitbild, Inhaber + Wagen in der **rechten** Hälfte, links ruhiger Hintergrund für den Text |
+| `hero-mobil.webp` (1140 × 855, 4:3) | Startbereich Handy | Ausschnitt mit Inhaber und Wagen, mittig |
 | `spirale-haende.webp` | Leistungen, Bild 1 | Hände an der eigenen Spiralmaschine |
 | `schacht-kamera.webp` | Leistungen Bild 2, Kamera-Collage | Hochdruckspülgerät am Schacht |
 | `kamera-monitor.webp` | Leistungen Bild 3 | eigener Kamera-Monitor |
