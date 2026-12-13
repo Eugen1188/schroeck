@@ -674,3 +674,12 @@ h1, h2, h3 { margin: 0; }
   .nav__logo img { width: 124px; }
   .nav__logo-sub { font-size: .5rem; }
 }
+
+/* Logo ohne weiße Plakette, Originalfarben direkt auf dunklem Grund.
+   Leichter heller Schein, damit das Dunkelblau auf Navy lesbar bleibt. */
+.nav__logo, .footer__brand { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+.nav__logo img, .footer__brand img { filter: none; }
+.nav__logo img, .footer__brand img { width: 172px; }
+.nav__logo-sub, .footer__brand span { font-size: .5rem; letter-spacing: .085em; }
+@media (max-width: 960px) { .nav__logo img { width: 150px; } .nav__logo-sub { font-size: .44rem; } }
+.nav__logo-sub, .footer__brand span { color: #fff; }
