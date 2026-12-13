@@ -25,6 +25,7 @@
   <script src="js/google-bewertungen.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/rohr-animation.js" defer></script>
+  <script src="js/leitung.js" defer></script>
 
   <!-- Strukturierte Daten für Google (lokales Unternehmen) -->
   <script type="application/ld+json">
@@ -64,11 +65,10 @@
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
   <!-- ============ NAVIGATION ============ -->
-  <header class="nav nav--dark">
+  <header class="nav">
     <div class="nav__inner">
       <a class="nav__logo" href="#top" aria-label="Schröck Rohrreinigung, zur Startseite">
-        <img class="nav__logo-light" src="assets/img/logo-wortmarke-weiss.png" alt="Schröck" width="600" height="146">
-        <img class="nav__logo-dark" src="assets/img/logo-wortmarke.png" alt="" width="600" height="146">
+        <img src="assets/img/logo-wortmarke.png" alt="Schröck" width="600" height="146">
       </a>
 
       <nav class="nav__menu" id="hauptmenue" aria-label="Hauptnavigation">
@@ -102,34 +102,39 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <!-- PLATZHALTER: später echtes Foto vom Inhaber bei der Arbeit (Querformat, mind. 2000 px breit) -->
-      <figure class="hero__media">
-        <img src="assets/img/foto/techniker-bad.webp" alt="" width="1170" height="780" fetchpriority="high">
-        <span class="ph-tag">Platzhalterbild</span>
-      </figure>
-
-      <div class="container hero__inner">
-        <h1 class="hero__kicker" id="hero-title">Rohrreinigung und Kanalreinigung in Eggenstein-Leopoldshafen</h1>
-        <p class="hero__title">Freie Rohre.<br>Klare Preise.</p>
-        <div class="hero__row">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__kicker" id="hero-title">Rohrreinigung und Kanalreinigung in Eggenstein-Leopoldshafen</h1>
+          <p class="hero__title">Freie Rohre.<br>Klare Preise.</p>
           <p class="hero__lead">
             Verstopfter Abfluss, übergelaufene Toilette, Rückstau im Keller: Wir kommen mit Spirale, Hochdruck und Kamera.
             Rund um die Uhr, zu Preisen, die Sie vorher kennen.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--light" href="tel:+491773396020">
+            <a class="btn btn--primary btn--lg" href="tel:+491773396020">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
               0177 3396020 anrufen
             </a>
-            <a class="btn btn--text btn--text-light" href="#preise">Preise ansehen</a>
+            <a class="btn btn--text" href="#preise">Preise ansehen</a>
           </div>
         </div>
 
+        <!-- Foto in Rohrform. Aus der Unterseite läuft die Leitung durch die Seite (js/leitung.js) -->
+        <figure class="hero__pipe" id="hero-pipe">
+          <!-- PLATZHALTER: später Inhaber bei der Arbeit, Hochformat -->
+          <img src="assets/img/foto/techniker-bad.webp" alt="" width="1170" height="780" fetchpriority="high">
+          <span class="hero__pipe-water" aria-hidden="true"></span>
+          <span class="ph-tag">Platzhalterbild</span>
+        </figure>
+      </div>
+
+      <div class="container">
         <div class="hero__base">
           <dl class="hero__facts">
             <div><dt>Notdienst</dt><dd>24 Stunden, 7 Tage</dd></div>
             <div><dt>Arbeitsstunde</dt><dd>80&nbsp;€</dd></div>
             <div><dt>Anfahrt</dt><dd>30&nbsp;€ pauschal</dd></div>
+            <div><dt>Kamera-Inspektion</dt><dd>80&nbsp;€ pauschal</dd></div>
           </dl>
           <!-- erscheint nur mit echten Google-Daten (js/google-bewertungen.js) -->
           <a class="g-badge" id="g-badge" href="#bewertungen" hidden></a>
@@ -149,7 +154,7 @@
         <!-- Zusagen des Betriebs. Keine erfundenen Prüfsiegel: nur, was sich belegen lässt. -->
         <ul class="pledges">
           <li class="pledge">
-            <svg class="pledge__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13v17H29V28H19v11H8z"/></svg>
+            <span class="icon-img pledge__icon icon-werkzeugkoffer" aria-hidden="true"></span>
             <h3>Echter Betrieb</h3>
             <p>Inhaber Özgür Yildirim, Nordring&nbsp;7 in Eggenstein-Leopoldshafen. Keine Vermittlungs-Hotline.</p>
           </li>
@@ -190,14 +195,14 @@
 
           <ol class="services">
             <li class="service" data-visual="0">
-              <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h22a8 8 0 0 1 8 8v20M6 22h16a6 6 0 0 1 6 6v14"/><path d="M40 6c-2 3-2 5 0 8s2 5 0 8"/></svg>
+              <span class="icon-img service__icon icon-wc" aria-hidden="true"></span>
               <div>
                 <h3>Akute Rohrreinigung</h3>
                 <p>Abfluss in Küche, Bad oder WC verstopft? Mit der Spiralmaschine lösen wir Fett, Haare und Ablagerungen, bis das Wasser wieder läuft.</p>
               </div>
             </li>
             <li class="service" data-visual="1">
-              <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 16h40M4 32h40"/><path d="M10 24h6M22 24h6M34 24h6"/></svg>
+              <span class="icon-img service__icon icon-hochdruck" aria-hidden="true"></span>
               <div>
                 <h3>Kanalreinigung und Spülung</h3>
                 <p>Mit dem Hochdruckspülgerät reinigen wir Grund- und Abwasserleitungen gründlich, damit es gar nicht erst zum Rückstau kommt.</p>
@@ -218,7 +223,7 @@
               </div>
             </li>
             <li class="service" data-visual="2">
-              <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4v16a8 8 0 0 0 16 0v-6"/><path d="M32 14V4M24 28v16"/></svg>
+              <span class="icon-img service__icon icon-siphon" aria-hidden="true"></span>
               <div>
                 <h3>Geruchsverschluss reinigen</h3>
                 <p>Riecht es aus dem Abfluss? Wir reinigen Siphons fachgerecht, damit der Geruch verschwindet.</p>
@@ -288,6 +293,26 @@
       </div>
     </section>
 
+    <!-- ============ VORHER / NACHHER ============ -->
+    <section class="section results" aria-labelledby="results-title">
+      <div class="container results__grid">
+        <div>
+          <h2 class="section__title" id="results-title">Was eine Reinigung bewirkt</h2>
+          <p class="section__intro">
+            Fett, Kalk und Ablagerungen verengen ein Rohr über Jahre, bis kaum noch Wasser durchkommt.
+            Nach der Reinigung ist der Querschnitt wieder frei.
+          </p>
+        </div>
+        <!-- PLATZHALTER: später eigene Vorher-Nachher-Fotos aus einem Einsatz -->
+        <figure class="results__media">
+          <img src="assets/img/foto/vorher-nachher.webp" alt="Zwei Rohrstücke im Vergleich: links verkrustet und fast zu, rechts gereinigt und frei" width="1170" height="566" loading="lazy">
+          <span class="results__label results__label--before">Vorher</span>
+          <span class="results__label results__label--after">Nachher</span>
+          <span class="ph-tag">Platzhalterbild</span>
+        </figure>
+      </div>
+    </section>
+
     <!-- ============ PREISE ============ -->
     <section class="section prices-section" id="preise" aria-labelledby="preise-title">
       <div class="container prices">
@@ -326,13 +351,16 @@
     <!-- ============ ÜBER UNS ============ -->
     <section class="section about-section" id="ueber" aria-labelledby="ueber-title">
       <div class="container about">
-        <!-- Foto folgt: Porträt des Inhabers in Arbeitskleidung, Hochformat 4:5. Dann das <div class="about__placeholder">
-             ersetzen durch <img src="assets/img/foto/inhaber.webp" alt="Özgür Yildirim vor dem Firmenwagen" width="800" height="1000" loading="lazy"> -->
-        <figure class="about__photo">
-          <div class="about__placeholder" role="img" aria-label="Platzhalter: Porträt des Inhabers folgt">
-            <span class="ph-tag">Porträt folgt</span>
-          </div>
-        </figure>
+        <!-- PLATZHALTER: Porträt des Inhabers (Hochformat 4:5) und echtes Foto des Firmenwagens einsetzen -->
+        <div class="about__media">
+          <figure class="about__photo">
+            <img src="assets/img/foto/portraet-platzhalter.webp" alt="" width="500" height="625" loading="lazy">
+            <span class="ph-tag">Platzhalterbild</span>
+          </figure>
+          <figure class="about__inset">
+            <img src="assets/img/foto/firmenwagen-platzhalter-720.webp" alt="" width="720" height="471" loading="lazy">
+          </figure>
+        </div>
 
         <div class="about__text">
           <h2 class="section__title" id="ueber-title">Wer zu Ihnen kommt</h2>

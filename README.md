@@ -53,6 +53,15 @@ Sie stammen aus Hersteller- und KI-Bildern und werden durch echte Fotos des Betr
 
 Nach dem Austausch die `<span class="ph-tag">` im HTML entfernen.
 
+## Gestaltungskonzept: „Die Seite ist eine Leitung"
+
+- Startbereich: großes Schriftbild links, Foto in **Rohrform** (Kapsel) rechts
+- Aus dem Rohr läuft eine **Leitung** (`js/leitung.js`), biegt ab und führt am linken Rand durch die Seite
+- Beim Scrollen füllt sie sich mit Wasser, ein **Kamerakopf mit Meterzähler** fährt mit (wie bei einer Kamera-Inspektion)
+- Abzweige an jedem Abschnitt, per Klick anspringbar
+- Nur ab 1181 px Breite; auf Handy/Tablet ausgeblendet
+- Icons: teils aus dem gelieferten Icon-Set (`assets/img/icons/`, als Maske eingefärbt), teils eigene im gleichen Linienstil
+
 ## Google-Bewertungen (live)
 
 Emblem im Startbereich und Karussell im Abschnitt „Was Kunden sagen" holen ihre Daten von
