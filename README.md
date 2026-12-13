@@ -53,14 +53,15 @@ Sie stammen aus Hersteller- und KI-Bildern und werden durch echte Fotos des Betr
 
 Nach dem Austausch die `<span class="ph-tag">` im HTML entfernen.
 
-## Gestaltungskonzept: „Die Seite ist eine Leitung"
+## Gestaltung (Stand 13.12.2026, nach Referenzentwürfen des Kunden)
 
-- Startbereich: großes Schriftbild links, Foto in **Rohrform** (Kapsel) rechts
-- Aus dem Rohr läuft eine **Leitung** (`js/leitung.js`), biegt ab und führt am linken Rand durch die Seite
-- Beim Scrollen füllt sie sich mit Wasser, ein **Kamerakopf mit Meterzähler** fährt mit (wie bei einer Kamera-Inspektion)
-- Abzweige an jedem Abschnitt, per Klick anspringbar
-- Nur ab 1181 px Breite; auf Handy/Tablet ausgeblendet
-- Icons: teils aus dem gelieferten Icon-Set (`assets/img/icons/`, als Maske eingefärbt), teils eigene im gleichen Linienstil
+- Kräftiger Stil: Schrift Plus Jakarta Sans (fett), Markenblau `#1a74e8` als Akzent, Nachtblau `#0a1a2e` für dunkle Flächen
+- Startbereich: Vollbild-Foto mit Verlauf, Überschrift mit blauem Akzent, zwei große Buttons, Vertrauensleiste (Google-Wertung nur mit echten Daten)
+- Leistungskarten ragen über den Startbereich
+- „Ihr zuverlässiger Partner vor Ort": Inhaber mit verschränkten Armen vor dem Wagen, schräge Kante
+- Bildergalerie, Rohr-frei-Animation, Kamera-Inspektion, Preiskarten, Bewertungs-Karussell, FAQ, blauer Abschluss
+- Icons teils aus dem gelieferten Icon-Set (`assets/img/icons/`, per CSS-Maske eingefärbt)
+- Alle Fotos sind KI-/Fremdbilder als **Platzhalter** und werden durch eigene (KI-bearbeitete) Fotos ersetzt
 
 ## Google-Bewertungen (live)
 
