@@ -67,12 +67,21 @@
     <div class="nav__inner">
       <a class="nav__logo" href="#top" aria-label="Schröck Rohrreinigung, zur Startseite">
         <img src="assets/img/logo-wortmarke-weiss.png" alt="Schröck" width="600" height="146">
-        <span class="nav__logo-sub">Rohr- &amp; Kanalreinigung</span>
+        <span class="nav__logo-sub">Rohrreinigung &amp; Kanalreinigung</span>
       </a>
 
+      <span class="nav__divider" aria-hidden="true"></span>
       <nav class="nav__menu" id="hauptmenue" aria-label="Hauptnavigation">
         <ul class="nav__links">
-          <li><a href="#leistungen">Leistungen</a></li>
+          <li class="nav__has-sub">
+            <a href="#leistungen" aria-haspopup="true">Leistungen <svg class="nav__caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+            <ul class="nav__sub">
+              <li><a href="#ablauf">Rohrreinigung</a></li>
+              <li><a href="#ablauf">Kanalreinigung</a></li>
+              <li><a href="#kamera">Kamera-Inspektion</a></li>
+              <li><a href="#fragen">Geruchsverschluss &amp; mehr</a></li>
+            </ul>
+          </li>
           <li><a href="#preise">Preise</a></li>
           <li><a href="#ueber">Über uns</a></li>
           <li><a href="#bewertungen">Bewertungen</a></li>
@@ -82,10 +91,10 @@
 
       <a class="nav__phone" href="tel:+491773396020">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-        <span><strong>0177 3396020</strong><small>Jetzt anrufen</small></span>
+        <span><strong>0177 3396020</strong><small>Jetzt anrufen – wir sind für Sie da</small></span>
       </a>
       <a class="nav__emergency" href="tel:+491773396020">
-        <span class="status-dot" aria-hidden="true"></span>
+        <svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0M12 3v2M4 6l1.5 1.2M20 6l-1.5 1.2"/></svg>
         <span><strong>Notdienst</strong><small>24/7 erreichbar</small></span>
       </a>
 
@@ -103,51 +112,39 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <!-- PLATZHALTER: echtes Foto vom Inhaber bei der Arbeit, beschrifteter Wagen im Hintergrund (Querformat, mind. 2400 px breit) -->
+      <!-- PLATZHALTER (aus KI-Entwurf): später echtes, KI-bearbeitetes Foto – Inhaber am Schacht, beschrifteter Wagen, Abendlicht -->
       <figure class="hero__media">
-        <img src="assets/img/foto/techniker-bad.webp" alt="" width="1170" height="780" fetchpriority="high">
+        <img src="assets/img/foto/hero-abend-platzhalter.webp" alt="" width="1340" height="920" fetchpriority="high">
         <span class="ph-tag">Platzhalterbild</span>
       </figure>
 
       <div class="container hero__inner">
-        <p class="hero__kicker">Ihr Fachbetrieb in Eggenstein-Leopoldshafen</p>
+        <p class="hero__kicker">Ihr Fachbetrieb in Eggenstein-Leopoldshafen und Umgebung</p>
         <h1 class="hero__title" id="hero-title">
-          Rohrreinigung, die hilft&nbsp;– <span class="hero__accent">schnell&nbsp;&amp;&nbsp;fair.</span>
+          Schnelle Hilfe bei verstopften Rohren&nbsp;– <span class="hero__accent">zuverlässig&nbsp;&amp;&nbsp;fair.</span>
         </h1>
         <p class="hero__lead">
-          Verstopfter Abfluss, übergelaufene Toilette oder Rückstau im Keller: Wir kommen mit Spirale, Hochdruck und Kamera.
-          Rund um die Uhr, zu Preisen, die Sie vorher kennen.
+          Rohrreinigung, Kanalreinigung und Kamera-Inspektion aus einer Hand. Wir sind schnell vor Ort,
+          arbeiten sauber und transparent – für Privat- und Gewerbekunden.
         </p>
 
         <div class="hero__actions">
           <a class="btn btn--primary btn--xl" href="tel:+491773396020">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
-            <span><strong>0177 3396020</strong><small>Jetzt anrufen, 24/7</small></span>
+            <span><strong>Jetzt anrufen</strong><small>Schnelle Hilfe – 24/7 erreichbar</small></span>
           </a>
-          <a class="btn btn--outline btn--xl" href="#preise">
-            <svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 13h8M8 17h5"/></svg>
-            <span><strong>Preise ansehen</strong><small>Transparent vorab</small></span>
+          <a class="btn btn--outline btn--xl" href="#kontakt">
+            <svg class="icon icon--stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 14.5l2 2 4-4"/></svg>
+            <span><strong>Termin anfragen</strong><small>Unverbindlich &amp; kostenlos</small></span>
           </a>
         </div>
 
-        <!-- Vertrauensleiste -->
         <ul class="trust">
-          <li class="trust__google" id="g-badge-slot">
-            <!-- Google-Wertung erscheint hier nur mit echten Daten -->
-            <a class="g-badge" id="g-badge" href="#bewertungen" hidden></a>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-            <span><strong>Transparente</strong> Preise</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-            <span><strong>24/7</strong> erreichbar</span>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-            <span><strong>Regional</strong> in Eggenstein-<br>Leopoldshafen</span>
-          </li>
+          <li class="trust__google"><a class="g-badge" id="g-badge" href="#bewertungen" hidden></a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Transparente<br>Preise</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11l4-4 4 2 3-2 3 2 4-2 2 4-3 3M6 7l-2 6 6 5 3-2 3 2 4-4M9 11l2.5 2.5M12 9.5l3 3"/></svg><span>Zuverlässiger<br>Fachbetrieb</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Schnell<br>vor Ort</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Regional in<br>Eggenstein-Leopoldshafen<br>&amp; Umgebung</span></li>
         </ul>
       </div>
     </section>
@@ -157,36 +154,26 @@
       <div class="container">
         <h2 class="visually-hidden" id="leistungen-title">Unsere Leistungen</h2>
         <ul class="cards">
-          <li class="card">
+          <li><a class="card" href="#ablauf">
             <span class="card__icon"><span class="icon-img icon-wc"></span></span>
-            <div>
-              <h3>Rohrreinigung</h3>
-              <p>Verstopfte Abflüsse in Küche, Bad und WC mit der Spiralmaschine frei machen.</p>
-            </div>
-          </li>
-          <li class="card">
+            <span class="card__text"><strong>Rohrreinigung</strong><span>Schnell &amp; effektiv gegen Verstopfungen</span></span>
+            <svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </a></li>
+          <li><a class="card" href="#ablauf">
             <span class="card__icon"><span class="icon-img icon-hochdruck"></span></span>
-            <div>
-              <h3>Kanalreinigung</h3>
-              <p>Grund- und Abwasserleitungen mit dem Hochdruckspülgerät gründlich reinigen.</p>
-            </div>
-          </li>
-          <li class="card">
-            <span class="card__icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="14" height="12" rx="2"/><circle cx="9.5" cy="12" r="3"/><path d="M16.5 10l5-3v10l-5-3"/></svg>
-            </span>
-            <div>
-              <h3>Kamera-Inspektion</h3>
-              <p>Ursache in der Leitung sehen, ohne Wände oder Böden aufzustemmen.</p>
-            </div>
-          </li>
-          <li class="card">
+            <span class="card__text"><strong>Kanalreinigung</strong><span>Gründliche Spülung mit Hochdruck</span></span>
+            <svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </a></li>
+          <li><a class="card" href="#kamera">
+            <span class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="14" height="12" rx="2"/><circle cx="9.5" cy="12" r="3"/><path d="M16.5 10l5-3v10l-5-3"/></svg></span>
+            <span class="card__text"><strong>Kamera-Inspektion</strong><span>Ursache sehen, ohne aufzustemmen</span></span>
+            <svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </a></li>
+          <li><a class="card" href="#fragen">
             <span class="card__icon"><span class="icon-img icon-siphon"></span></span>
-            <div>
-              <h3>Geruchsverschluss</h3>
-              <p>Siphons fachgerecht reinigen, damit Gerüche aus dem Abfluss verschwinden.</p>
-            </div>
-          </li>
+            <span class="card__text"><strong>Weitere Leistungen</strong><span>Geruchsverschluss, Siphon &amp; mehr</span></span>
+            <svg class="card__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </a></li>
         </ul>
       </div>
     </section>

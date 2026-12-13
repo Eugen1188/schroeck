@@ -44,7 +44,7 @@ Sie stammen aus Hersteller- und KI-Bildern und werden durch echte Fotos des Betr
 
 | Datei | Wo | Ersetzen durch |
 |---|---|---|
-| `techniker-bad.webp` | Startbereich (Vollbild) | Inhaber bei der Arbeit, Querformat, mind. 2000 px breit |
+| `hero-abend-platzhalter.webp` | Startbereich | Inhaber am Schacht, beschrifteter Wagen, Abendlicht (aus KI-Entwurf übernommen) |
 | `spirale-haende.webp` | Leistungen, Bild 1 | Hände an der eigenen Spiralmaschine |
 | `schacht-kamera.webp` | Leistungen Bild 2, Kamera-Collage | Hochdruckspülgerät am Schacht |
 | `kamera-monitor.webp` | Leistungen Bild 3 | eigener Kamera-Monitor |
