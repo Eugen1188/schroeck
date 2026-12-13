@@ -525,3 +525,76 @@ h1, h2, h3 { margin: 0; }
 .card__icon { width: 54px; height: 54px; }
 .card__text strong { white-space: nowrap; }
 @media (max-width: 1240px) { .card__text strong { white-space: normal; } }
+
+/* =========================================================
+   HANDY: Foto als eigenes Bild oben, Text darunter
+   (vorher lag das Foto hinter dem Text und war kaum zu erkennen)
+   ========================================================= */
+@media (max-width: 960px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero__media { position: relative; inset: auto; width: 100%; z-index: 0; }
+  .hero__media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 58% 55%; }
+  /* nur oben (Navigation) und unten (Übergang zum Text) abdunkeln */
+  .hero__media::after {
+    background:
+      linear-gradient(180deg, rgba(7, 22, 42, .55) 0%, rgba(7, 22, 42, 0) 22%),
+      linear-gradient(0deg, #07162a 0%, rgba(7, 22, 42, 0) 32%);
+  }
+  .hero__media .ph-tag { top: auto; bottom: 2.5rem; right: 1rem; }
+  .hero__inner { position: relative; z-index: 1; margin-top: -1.5rem; padding-top: 0; padding-bottom: 5.5rem; }
+  .hero__kicker { font-size: .72rem; letter-spacing: .1em; }
+  .hero__title { font-size: clamp(2.1rem, 1.2rem + 4.5vw, 2.9rem); }
+  .hero__lead { font-size: 1rem; }
+  .btn--xl { min-height: 64px; }
+  .trust li { font-size: .82rem; }
+  .g-badge .g-logo { width: 36px; height: 36px; }
+}
+
+/* =========================================================
+   Anpassungen nach dem zweiten Kundenentwurf (Desktop + Handy)
+   ========================================================= */
+
+/* Leistungskarten: Icon oben, Pfeil unten rechts */
+.card { flex-direction: column; align-items: flex-start; gap: .9rem; padding: 1.6rem 1.5rem 1.25rem; }
+.card__icon { width: 58px; height: 58px; }
+.card__text strong { font-size: 1.05rem; white-space: normal; }
+.card__arrow { align-self: flex-end; margin-top: auto; }
+
+/* Über Schröck: Text links, Foto rechts */
+.about { background: #f7f9fc; }
+.about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+.eyebrow { display: flex; align-items: center; gap: .75rem; margin: 0 0 1rem; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--blue); }
+.about .checks { margin: 1.75rem 0 2rem; }
+.about__photo { position: relative; margin: 0; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+.about__photo img { width: 100%; aspect-ratio: 4 / 3.6; object-fit: cover; object-position: 50% 30%; }
+
+@media (max-width: 960px) {
+  /* Startbereich wie im Handy-Entwurf: Foto füllt oben, Text beginnt im unteren Drittel des Fotos */
+  .hero { display: block; }
+  .hero__media { position: absolute; top: 0; left: 0; right: 0; bottom: auto; width: 100%; height: min(118vw, 600px); z-index: 0; }
+  .hero__media img { height: 100%; aspect-ratio: auto; object-position: 74% 40%; }
+  .hero__media::after {
+    background:
+      linear-gradient(180deg, rgba(7, 22, 42, .6) 0%, rgba(7, 22, 42, .05) 22%, rgba(7, 22, 42, .35) 55%, #07162a 96%);
+  }
+  .hero__media .ph-tag { top: calc(var(--nav-h) + .75rem); bottom: auto; }
+  .hero__inner { margin-top: 0; padding-top: min(52vw, 280px); padding-bottom: 2.25rem; }
+
+  /* Vertrauensleiste: Google oben, darunter 2 × 2 */
+  .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem .75rem; margin-top: 1.75rem; }
+  .trust__google { grid-column: 1 / -1; }
+  .trust li { padding: 0 !important; border: 0 !important; }
+
+  /* Leistungen: weiße Fläche mit runder Oberkante, einzelne Karten */
+  .service-cards { margin-top: 0; background: #07162a; }
+  .service-cards .container { padding-top: 1rem; padding-bottom: 1.5rem; background: #fff; border-radius: 28px 28px 0 0; }
+  .cards { grid-template-columns: 1fr; gap: .9rem; background: transparent; box-shadow: none; border-radius: 0; }
+  .cards > li + li, .cards > li:nth-child(n+3) { border: 0 !important; }
+  .card { flex-direction: row; align-items: center; padding: 1.1rem 1.1rem; border: 1px solid var(--line) !important; border-radius: 18px; background: #fff; box-shadow: 0 10px 26px -22px rgba(7, 22, 42, .6); }
+  .card__icon { width: 64px; height: 64px; }
+  .card__arrow { align-self: center; margin-top: 0; }
+
+  .about__grid { grid-template-columns: 1fr; }
+  .about__photo { order: -1; }
+}
