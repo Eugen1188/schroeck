@@ -660,3 +660,17 @@ h1, h2, h3 { margin: 0; }
 @media (max-width: 960px) { .trust__google { justify-self: start; } }
 /* Mittlere Breiten: Regional-Hinweis steht schon in der Kopfzeile → ausblenden, damit die Leiste einzeilig bleibt */
 @media (min-width: 961px) and (max-width: 1200px) { .trust li:last-child { display: none; } }
+
+/* Firmenlogo in Originalfarben auf weißer Plakette (dunkelblaue Buchstaben wären auf Navy nicht lesbar) */
+.nav__logo, .footer__brand { background: #fff; border-radius: 10px; padding: .55rem .85rem .5rem; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45); }
+.nav__logo { gap: 4px; }
+.nav__logo img { width: clamp(132px, 11vw, 156px); }
+.nav__logo-sub { color: #14202c; font-size: .56rem; letter-spacing: .05em; }
+.footer__brand { display: inline-grid; gap: 4px; justify-items: start; }
+.footer__brand img { width: 150px; }
+.footer__brand span { color: #14202c; font-size: .6rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+@media (max-width: 960px) {
+  .nav__logo { padding: .45rem .7rem .4rem; }
+  .nav__logo img { width: 124px; }
+  .nav__logo-sub { font-size: .5rem; }
+}
