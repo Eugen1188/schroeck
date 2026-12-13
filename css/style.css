@@ -649,3 +649,14 @@ h1, h2, h3 { margin: 0; }
 @media (max-width: 960px) {
   .hero__media img { object-position: 50% 45%; }
 }
+
+/* Google-Emblem als eigenständige Plakette (immer sichtbar) */
+.g-badge { padding: .6rem 1rem .6rem .7rem; border: 1px solid rgba(255, 255, 255, .22); border-radius: 12px;
+  background: rgba(7, 22, 42, .55); backdrop-filter: blur(6px); transition: border-color .2s, background-color .2s; }
+.g-badge:hover, .g-badge:focus-visible { border-color: rgba(255, 255, 255, .5); background: rgba(7, 22, 42, .75); }
+.g-badge .g-logo { width: 34px; height: 34px; }
+.g-badge__top strong { font-size: .95rem; }
+.g-badge__sub { font-weight: 500; opacity: .85; }
+@media (max-width: 960px) { .trust__google { justify-self: start; } }
+/* Mittlere Breiten: Regional-Hinweis steht schon in der Kopfzeile → ausblenden, damit die Leiste einzeilig bleibt */
+@media (min-width: 961px) and (max-width: 1200px) { .trust li:last-child { display: none; } }

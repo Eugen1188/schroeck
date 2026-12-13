@@ -40,22 +40,36 @@
 
   const fmt = (n) => n.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-  function render(data) {
-    if (!data || !data.rating || !data.count) return;   // ohne echte Zahlen kein Emblem
-
-    const label = `${fmt(data.rating)} von 5 Sternen bei Google, ${data.count} Bewertungen`;
-
-    // 1) Emblem im Startbereich
+  // Emblem im Startbereich: Logo + Note + Sterne + Anzahl
+  function renderBadge(rating, count, isPreview) {
+    if (!badge) return;
     badge.innerHTML = G;
     const b = document.createElement('span');
     b.className = 'g-badge__body';
     b.innerHTML = '<span class="g-badge__top"><strong></strong></span><span class="g-badge__sub"></span>';
-    b.querySelector('strong').textContent = fmt(data.rating);
-    b.querySelector('.g-badge__top').appendChild(stars(data.rating));
-    b.querySelector('.g-badge__sub').textContent = `${data.count} Google-Bewertungen` + (data.preview ? ' (Vorschau)' : '');
+    b.querySelector('strong').textContent = fmt(rating);
+    b.querySelector('.g-badge__top').appendChild(stars(rating));
+    b.querySelector('.g-badge__sub').textContent = `${count} Google-Bewertungen` + (isPreview ? ' (Vorschau)' : '');
     badge.appendChild(b);
-    badge.setAttribute('aria-label', label);
-    badge.hidden = false;
+    badge.setAttribute('aria-label', `${fmt(rating)} von 5 Sternen bei Google, ${count} Bewertungen`);
+  }
+
+  // Übergangswerte aus dem HTML (nur echte Zahlen eintragen), bis der Server live ist
+  if (badge) {
+    const r = parseFloat((badge.dataset.rating || '').replace(',', '.'));
+    const c = parseInt(badge.dataset.count, 10);
+    if (r > 0 && c > 0) renderBadge(r, c, false);
+  }
+
+  function render(data) {
+    if (!data || !data.rating || !data.count) return;   // ohne echte Zahlen: Emblem bleibt beim Logo
+
+    const label = `${fmt(data.rating)} von 5 Sternen bei Google, ${data.count} Bewertungen`;
+
+    // 1) Emblem im Startbereich
+    renderBadge(data.rating, data.count, data.preview);
+    badge.href = '#bewertungen';
+    badge.removeAttribute('target');
 
     // 2) Zusammenfassung über dem Karussell
     summary.innerHTML = G;
