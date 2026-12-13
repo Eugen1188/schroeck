@@ -608,3 +608,28 @@ h1, h2, h3 { margin: 0; }
   }
   .hero__inner { padding-top: min(60vw, 360px); }
 }
+
+/* =========================================================
+   Desktop-Korrekturen (breite Bildschirme)
+   ========================================================= */
+/* Navigation: nichts darf umbrechen, Leiste darf breiter als der Inhalt sein */
+.nav__inner { max-width: 1440px; gap: 1rem; }
+.nav__logo-sub, .nav__links a, .nav__phone strong, .nav__phone small, .nav__emergency strong, .nav__emergency small { white-space: nowrap; }
+.nav__links { gap: clamp(.9rem, 1.6vw, 1.75rem); }
+.nav__divider { margin: 0 .25rem 0 .75rem; }
+@media (max-width: 1340px) { .nav__phone small { display: none; } }
+
+/* Foto: Breite begrenzen, damit es nicht über-vergrößert wird – ganze Szene wie im Entwurf */
+@media (min-width: 961px) {
+  .hero__media { width: min(72%, 1180px); }
+  .hero__media img { object-position: 50% 50%; }
+  .hero__media::after {
+    background:
+      linear-gradient(90deg, #07162a 0%, rgba(7, 22, 42, .82) 18%, rgba(7, 22, 42, .3) 45%, rgba(7, 22, 42, 0) 70%),
+      linear-gradient(0deg, rgba(7, 22, 42, .85) 0%, rgba(7, 22, 42, 0) 30%),
+      linear-gradient(180deg, rgba(7, 22, 42, .7) 0%, rgba(7, 22, 42, 0) 22%);
+  }
+}
+/* Logo und Inhalt bündig: gleiche Breite für Navigation und Inhalt */
+:root { --container: 1400px; }
+.nav__inner { max-width: var(--container); }
