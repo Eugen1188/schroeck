@@ -1,0 +1,7 @@
+# Wird NICHT auf den Server hochgeladen
+.git/
+.github/
+.gitignore
+.deployignore
+README.md
+server/

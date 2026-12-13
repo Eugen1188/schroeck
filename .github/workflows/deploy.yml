@@ -1,0 +1,65 @@
+# Lädt die Website bei jedem Push auf "main" automatisch auf den Server.
+# Benötigte Repository-Secrets (GitHub → Settings → Secrets and variables → Actions):
+#   DEPLOY_HOST         IP-Adresse des Servers
+#   DEPLOY_USER         Benutzer auf dem Server (deploy-schroeck)
+#   DEPLOY_SSH_KEY      privater SSH-Schlüssel (nur für diesen Zweck erzeugt)
+#   DEPLOY_KNOWN_HOSTS  Ausgabe von "ssh-keyscan -t ed25519 <IP>" (schützt vor gefälschtem Server)
+#   DEPLOY_PORT         optional, nur falls SSH nicht auf Port 22 läuft
+# Der Schlüssel ist auf dem Server per rrsync auf /var/www/schroeck beschränkt.
+
+name: Auf Server veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # manuell über den Tab "Actions" startbar
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false  # laufendes Hochladen nicht abbrechen
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Prüfen, ob der Server-Zugang eingerichtet ist
+        id: check
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          if [ -z "$HOST" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Secrets fehlen noch – Hochladen übersprungen."
+          fi
+
+      - name: SSH-Schlüssel vorbereiten
+        if: steps.check.outputs.skip != 'true'
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+
+      - name: Dateien hochladen
+        if: steps.check.outputs.skip != 'true'
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+        run: |
+          # -r rekursiv, -l Links, -t Zeitstempel, -z komprimiert, --delete entfernt gelöschte Dateien auch auf dem Server
+          rsync -rltz --delete --chmod=D755,F644 \
+            --exclude-from=.deployignore \
+            -e "ssh -i ~/.ssh/deploy_key -p $PORT -o IdentitiesOnly=yes" \
+            ./ "$USER@$HOST:"
+
+      - name: Aufräumen
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

@@ -121,3 +121,10 @@ location /server/ { deny all; }
 
 In `index.html` im Abschnitt „Über uns" das `<div class="about__placeholder">` durch ein `<img>` ersetzen
 (Beispiel steht als Kommentar direkt darüber). Format 4:5, z. B. 800 × 1000 px als WebP.
+
+## Automatisches Veröffentlichen (GitHub Actions)
+
+Bei jedem Push auf `main` lädt `.github/workflows/deploy.yml` die Seite per rsync nach `/var/www/schroeck` auf den Hetzner-Server.
+Was nicht hochgeladen wird, steht in `.deployignore` (u. a. `server/`, `README.md`).
+Solange die Secrets fehlen, wird der Schritt übersprungen (kein Fehler).
+Manuell starten: GitHub → Actions → „Auf Server veröffentlichen“ → Run workflow.
