@@ -16,7 +16,7 @@
   <meta property="og:title" content="Rohrreinigung Eggenstein-Leopoldshafen – Schröck">
   <meta property="og:description" content="Verstopfter Abfluss? Notdienst rund um die Uhr, Kamera-Inspektion, feste Preise. Tel. 0177 3396020.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#06111c">
 
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -40,7 +40,6 @@
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rohrreinigung" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kanalreinigung und Spülung" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Kamera-Inspektion (TV-Inspektion)" } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Regenrinnenreinigung" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Geruchsverschluss-Reinigung" } }
     ],
     "telephone": "+49 177 3396020",
@@ -68,7 +67,7 @@
   <header class="nav">
     <div class="nav__inner">
       <a class="nav__logo" href="#top" aria-label="Schröck Rohrreinigung, zur Startseite">
-        <img src="assets/img/logo-wortmarke.png" alt="Schröck" width="600" height="146">
+        <img src="assets/img/logo-wortmarke-weiss.png" alt="Schröck" width="600" height="146">
       </a>
 
       <nav class="nav__menu" id="hauptmenue" aria-label="Hauptnavigation">
@@ -102,13 +101,25 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero__grid">
+      <div class="container hero__stage">
+        <h1 class="hero__kicker" id="hero-title">Rohrreinigung und Kanalreinigung in Eggenstein-Leopoldshafen</h1>
+        <!-- riesige Überschrift, der Inhaber steht davor -->
+        <p class="hero__title">Freie Rohre.</p>
+
+        <!-- PLATZHALTER: freigestelltes Foto des Inhabers (verschränkte Arme, Arbeitskleidung).
+             Echtes Foto vor ruhigem Hintergrund machen, dann freistellen. -->
+        <figure class="hero__person">
+          <img src="assets/img/foto/inhaber-freigestellt-platzhalter.webp" alt="Inhaber in Arbeitskleidung" width="540" height="1268" fetchpriority="high">
+          <span class="ph-tag">Platzhalterbild</span>
+        </figure>
+        <!-- Abfluss zu seinen Füßen: hier beginnt die Leitung (js/leitung.js) -->
+        <span class="hero__drain" id="hero-pipe" aria-hidden="true"></span>
+
         <div class="hero__copy">
-          <h1 class="hero__kicker" id="hero-title">Rohrreinigung und Kanalreinigung in Eggenstein-Leopoldshafen</h1>
-          <p class="hero__title">Freie Rohre.<br>Klare Preise.</p>
+          <p class="hero__claim">Klare Preise. Rund um die Uhr.</p>
           <p class="hero__lead">
             Verstopfter Abfluss, übergelaufene Toilette, Rückstau im Keller: Wir kommen mit Spirale, Hochdruck und Kamera.
-            Rund um die Uhr, zu Preisen, die Sie vorher kennen.
+            Zu Preisen, die Sie vorher kennen.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg" href="tel:+491773396020">
@@ -118,14 +129,6 @@
             <a class="btn btn--text" href="#preise">Preise ansehen</a>
           </div>
         </div>
-
-        <!-- Foto in Rohrform. Aus der Unterseite läuft die Leitung durch die Seite (js/leitung.js) -->
-        <figure class="hero__pipe" id="hero-pipe">
-          <!-- PLATZHALTER: später Inhaber bei der Arbeit, Hochformat -->
-          <img src="assets/img/foto/techniker-bad.webp" alt="" width="1170" height="780" fetchpriority="high">
-          <span class="hero__pipe-water" aria-hidden="true"></span>
-          <span class="ph-tag">Platzhalterbild</span>
-        </figure>
       </div>
 
       <div class="container">
@@ -213,13 +216,6 @@
               <div>
                 <h3>Kamera-Inspektion</h3>
                 <p>Die Rohrkamera zeigt Wurzeleinwuchs, Risse oder versetzte Muffen. So reparieren Sie nur, was wirklich kaputt ist.</p>
-              </div>
-            </li>
-            <li class="service" data-visual="2">
-              <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h40l-5 9H9z"/><path d="M33 23v19"/><path d="M15 30l2 5M22 30l2 5"/></svg>
-              <div>
-                <h3>Regenrinnenreinigung</h3>
-                <p>Freie Rinnen und Fallrohre schützen Fassade und Keller vor Feuchtigkeitsschäden.</p>
               </div>
             </li>
             <li class="service" data-visual="2">
@@ -354,11 +350,8 @@
         <!-- PLATZHALTER: Porträt des Inhabers (Hochformat 4:5) und echtes Foto des Firmenwagens einsetzen -->
         <div class="about__media">
           <figure class="about__photo">
-            <img src="assets/img/foto/portraet-platzhalter.webp" alt="" width="500" height="625" loading="lazy">
+            <img src="assets/img/foto/firmenwagen-platzhalter.webp" alt="" width="1070" height="700" loading="lazy">
             <span class="ph-tag">Platzhalterbild</span>
-          </figure>
-          <figure class="about__inset">
-            <img src="assets/img/foto/firmenwagen-platzhalter-720.webp" alt="" width="720" height="471" loading="lazy">
           </figure>
         </div>
 
@@ -480,7 +473,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer__inner">
-      <img class="footer__logo" src="assets/img/logo-wortmarke.png" alt="Schröck" width="600" height="146" loading="lazy">
+      <img class="footer__logo" src="assets/img/logo-wortmarke-weiss.png" alt="Schröck" width="600" height="146" loading="lazy">
       <p>© 2026 Schröck Rohrreinigung, Inhaber Özgür Yildirim</p>
       <ul class="footer__links">
         <li><a href="impressum.html">Impressum</a></li>
