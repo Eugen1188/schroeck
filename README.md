@@ -36,6 +36,23 @@ python3 -m http.server 8000
   läuft einmal (ca. 9 s), danach Button „Nochmal ansehen". Bei „Bewegung reduzieren" nur Endbild.
 - Schrift: Instrument Sans, lokal eingebunden
 
+## Bilder
+
+Alle Fotos liegen in `assets/img/foto/`, mit einheitlichem Farb-Look (leicht entsättigt, Schatten Richtung Navy).
+**Alle aktuellen Fotos sind Platzhalter** (im Browser mit „Platzhalterbild" markiert) und dürfen so nicht live gehen.
+Sie stammen aus Hersteller- und KI-Bildern und werden durch echte Fotos des Betriebs ersetzt:
+
+| Datei | Wo | Ersetzen durch |
+|---|---|---|
+| `techniker-bad.webp` | Startbereich (Vollbild) | Inhaber bei der Arbeit, Querformat, mind. 2000 px breit |
+| `spirale-haende.webp` | Leistungen, Bild 1 | Hände an der eigenen Spiralmaschine |
+| `schacht-kamera.webp` | Leistungen Bild 2, Kamera-Collage | Hochdruckspülgerät am Schacht |
+| `kamera-monitor.webp` | Leistungen Bild 3 | eigener Kamera-Monitor |
+| `kamerabild-rohr.webp` | Kamera-Abschnitt | echtes Kamerabild aus einem Einsatz |
+| (Porträt) | Über uns | Porträt in Arbeitskleidung, Hochformat 4:5 |
+
+Nach dem Austausch die `<span class="ph-tag">` im HTML entfernen.
+
 ## Google-Bewertungen (live)
 
 Emblem im Startbereich und Karussell im Abschnitt „Was Kunden sagen" holen ihre Daten von

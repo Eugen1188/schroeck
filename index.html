@@ -63,7 +63,7 @@
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-  <!-- ============ HEADER ============ -->
+  <!-- ============ NAVIGATION ============ -->
   <header class="nav nav--dark">
     <div class="nav__inner">
       <a class="nav__logo" href="#top" aria-label="Schröck Rohrreinigung, zur Startseite">
@@ -74,7 +74,7 @@
       <nav class="nav__menu" id="hauptmenue" aria-label="Hauptnavigation">
         <ul class="nav__links">
           <li><a href="#leistungen">Leistungen</a></li>
-          <li><a href="#ablauf">Ablauf</a></li>
+          <li><a href="#kamera">Kamera</a></li>
           <li><a href="#preise">Preise</a></li>
           <li><a href="#ueber">Über uns</a></li>
           <li><a href="#fragen">Fragen</a></li>
@@ -98,16 +98,23 @@
     </div>
   </header>
 
-  <!-- ============ HERO ============ -->
   <main id="inhalt">
+
+    <!-- ============ HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
+      <!-- PLATZHALTER: später echtes Foto vom Inhaber bei der Arbeit (Querformat, mind. 2000 px breit) -->
+      <figure class="hero__media">
+        <img src="assets/img/foto/techniker-bad.webp" alt="" width="1170" height="780" fetchpriority="high">
+        <span class="ph-tag">Platzhalterbild</span>
+      </figure>
+
       <div class="container hero__inner">
         <h1 class="hero__kicker" id="hero-title">Rohrreinigung und Kanalreinigung in Eggenstein-Leopoldshafen</h1>
         <p class="hero__title">Freie Rohre.<br>Klare Preise.</p>
         <div class="hero__row">
           <p class="hero__lead">
-            Verstopfte Abflüsse, Toiletten und Kanäle reinigen wir mit Hochdruck. Mit der Kamera finden wir die Ursache,
-            statt zu raten. Unsere Preise kennen Sie, bevor wir kommen.
+            Verstopfter Abfluss, übergelaufene Toilette, Rückstau im Keller: Wir kommen mit Spirale, Hochdruck und Kamera.
+            Rund um die Uhr, zu Preisen, die Sie vorher kennen.
           </p>
           <div class="hero__actions">
             <a class="btn btn--light" href="tel:+491773396020">
@@ -117,10 +124,122 @@
             <a class="btn btn--text btn--text-light" href="#preise">Preise ansehen</a>
           </div>
         </div>
-        <a class="g-badge" id="g-badge" href="#bewertungen" hidden></a>
+
+        <div class="hero__base">
+          <dl class="hero__facts">
+            <div><dt>Notdienst</dt><dd>24 Stunden, 7 Tage</dd></div>
+            <div><dt>Arbeitsstunde</dt><dd>80&nbsp;€</dd></div>
+            <div><dt>Anfahrt</dt><dd>30&nbsp;€ pauschal</dd></div>
+          </dl>
+          <!-- erscheint nur mit echten Google-Daten (js/google-bewertungen.js) -->
+          <a class="g-badge" id="g-badge" href="#bewertungen" hidden></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HALTUNG + ZUSAGEN ============ -->
+    <section class="section statement" id="sicher" aria-labelledby="sicher-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="sicher-title">Sicher beauftragen</h2>
+        <p class="statement__text">
+          Wenn nichts mehr abläuft, zählt zweierlei: dass schnell jemand kommt, und dass Sie vorher wissen, was es kostet.
+          <span>Dafür steht Schröck, ein inhabergeführter Betrieb aus Eggenstein-Leopoldshafen.</span>
+        </p>
+
+        <!-- Zusagen des Betriebs. Keine erfundenen Prüfsiegel: nur, was sich belegen lässt. -->
+        <ul class="pledges">
+          <li class="pledge">
+            <svg class="pledge__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13v17H29V28H19v11H8z"/></svg>
+            <h3>Echter Betrieb</h3>
+            <p>Inhaber Özgür Yildirim, Nordring&nbsp;7 in Eggenstein-Leopoldshafen. Keine Vermittlungs-Hotline.</p>
+          </li>
+          <li class="pledge">
+            <svg class="pledge__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12zM30 6v8h8M18 24h14M18 31h14M18 38h8"/></svg>
+            <h3>Preise vorab</h3>
+            <p>Stundensatz und Pauschalen stehen auf dieser Seite. Abgerechnet wird nach Aufwand.</p>
+          </li>
+          <li class="pledge">
+            <svg class="pledge__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="2"/></svg>
+            <h3>Ursache sichtbar</h3>
+            <p>Die Rohrkamera zeigt das Problem, ohne dass Wände oder Böden geöffnet werden.</p>
+          </li>
+          <li class="pledge">
+            <svg class="pledge__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 13v11l7 5"/></svg>
+            <h3>Rund um die Uhr</h3>
+            <p>Erreichbar an allen Tagen, auch am Wochenende und an Feiertagen.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ LEISTUNGEN: Bild links bleibt stehen und wechselt beim Scrollen ============ -->
+    <section class="section services-section" id="leistungen" aria-labelledby="leistungen-title">
+      <div class="container services-grid">
+        <div class="services-visual" aria-hidden="true">
+          <div class="services-visual__frame">
+            <img class="is-active" data-for="0" src="assets/img/foto/spirale-haende.webp" alt="" width="1170" height="614" loading="lazy">
+            <img data-for="1" src="assets/img/foto/schacht-kamera.webp" alt="" width="880" height="878" loading="lazy">
+            <img data-for="2" src="assets/img/foto/kamera-monitor.webp" alt="" width="1170" height="930" loading="lazy">
+            <span class="ph-tag">Platzhalterbilder</span>
+          </div>
+        </div>
+
+        <div class="services-list">
+          <h2 class="section__title" id="leistungen-title">Was wir für Sie machen</h2>
+          <p class="section__intro">Von der verstopften Küchenleitung bis zum Hauptkanal: Wir finden die Ursache und machen die Leitung wieder frei.</p>
+
+          <ol class="services">
+            <li class="service" data-visual="0">
+              <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h22a8 8 0 0 1 8 8v20M6 22h16a6 6 0 0 1 6 6v14"/><path d="M40 6c-2 3-2 5 0 8s2 5 0 8"/></svg>
+              <div>
+                <h3>Akute Rohrreinigung</h3>
+                <p>Abfluss in Küche, Bad oder WC verstopft? Mit der Spiralmaschine lösen wir Fett, Haare und Ablagerungen, bis das Wasser wieder läuft.</p>
+              </div>
+            </li>
+            <li class="service" data-visual="1">
+              <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 16h40M4 32h40"/><path d="M10 24h6M22 24h6M34 24h6"/></svg>
+              <div>
+                <h3>Kanalreinigung und Spülung</h3>
+                <p>Mit dem Hochdruckspülgerät reinigen wir Grund- und Abwasserleitungen gründlich, damit es gar nicht erst zum Rückstau kommt.</p>
+              </div>
+            </li>
+            <li class="service" data-visual="2">
+              <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="30" height="22" rx="2"/><circle cx="21" cy="21" r="6"/><path d="M36 17l7-4v16l-7-4M14 38h14"/></svg>
+              <div>
+                <h3>Kamera-Inspektion</h3>
+                <p>Die Rohrkamera zeigt Wurzeleinwuchs, Risse oder versetzte Muffen. So reparieren Sie nur, was wirklich kaputt ist.</p>
+              </div>
+            </li>
+            <li class="service" data-visual="2">
+              <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h40l-5 9H9z"/><path d="M33 23v19"/><path d="M15 30l2 5M22 30l2 5"/></svg>
+              <div>
+                <h3>Regenrinnenreinigung</h3>
+                <p>Freie Rinnen und Fallrohre schützen Fassade und Keller vor Feuchtigkeitsschäden.</p>
+              </div>
+            </li>
+            <li class="service" data-visual="2">
+              <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4v16a8 8 0 0 0 16 0v-6"/><path d="M32 14V4M24 28v16"/></svg>
+              <div>
+                <h3>Geruchsverschluss reinigen</h3>
+                <p>Riecht es aus dem Abfluss? Wir reinigen Siphons fachgerecht, damit der Geruch verschwindet.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ANIMATION: WIE EIN ROHR FREI WIRD ============ -->
+    <section class="section flow" id="ablauf" aria-labelledby="flow-title">
+      <div class="container flow__head">
+        <h2 class="section__title" id="flow-title">So wird ein Rohr wieder frei</h2>
+        <p class="section__intro">
+          Die Hochdruckdüse arbeitet sich mit Wasserstrahlen durch die Verstopfung. Die Strahlen nach hinten schieben sie voran,
+          die Strahlen nach vorne lösen den Pfropfen. Danach fließt das Wasser wieder.
+        </p>
       </div>
 
-      <!-- Hauptanimation: Rohr im Längsschnitt wird mit der Hochdruckdüse frei gespült (js/rohr-animation.js) -->
+      <!-- Canvas-Animation (js/rohr-animation.js) -->
       <figure class="pipe-stage" aria-label="Animation: Eine Hochdruckdüse spült eine Verstopfung im Rohr frei, danach fließt das Wasser wieder.">
         <canvas class="pipe-stage__canvas" id="pipe-canvas"></canvas>
         <ol class="pipe-stage__steps" aria-hidden="true">
@@ -132,145 +251,50 @@
       </figure>
 
       <div class="container">
-        <dl class="hero__facts">
-          <div><dt>Notdienst</dt><dd>Rund um die Uhr, 7&nbsp;Tage</dd></div>
-          <div><dt>Arbeitsstunde</dt><dd>80&nbsp;€, Anfahrt 30&nbsp;€</dd></div>
-          <div><dt>Kamera-Inspektion</dt><dd>Pauschal 80&nbsp;€</dd></div>
-          <div><dt>Firmensitz</dt><dd>Eggenstein-Leopoldshafen</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ============ ZUSAGEN / SICHERHEIT ============ -->
-    <section class="section section--mist" id="sicher" aria-labelledby="sicher-title">
-      <div class="container">
-        <div class="section__head section__head--split">
-          <h2 class="section__title" id="sicher-title">Sicher beauftragen</h2>
-          <p class="section__intro">
-            In der Rohrreinigung gibt es leider viele Anbieter ohne echten Firmensitz, die den Preis erst vor Ort nennen.
-            Bei uns wissen Sie vorher, wer kommt und was es kostet.
-          </p>
-        </div>
-
-        <!-- Zusagen des Betriebs. Bewusst keine erfundenen Prüfsiegel: nur, was sich belegen lässt. -->
-        <ul class="seals">
-          <li class="seal">
-            <svg class="seal__mark" viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="56" class="seal__ring"/>
-              <circle cx="60" cy="60" r="47" class="seal__ring seal__ring--inner"/>
-              <path class="seal__icon" d="M40 72V52l20-14 20 14v20H66V60H54v12z"/>
-            </svg>
-            <h3 class="seal__title">Echter Betrieb</h3>
-            <p class="seal__text">Inhaber Özgür Yildirim, Nordring&nbsp;7 in Eggenstein-Leopoldshafen</p>
-          </li>
-          <li class="seal">
-            <svg class="seal__mark" viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="56" class="seal__ring"/>
-              <circle cx="60" cy="60" r="47" class="seal__ring seal__ring--inner"/>
-              <path class="seal__icon" d="M44 38h24l10 10v34H44zM52 56h18M52 64h18M52 72h10"/>
-            </svg>
-            <h3 class="seal__title">Offene Preise</h3>
-            <p class="seal__text">Alle Stunden- und Pauschalpreise stehen auf dieser Seite</p>
-          </li>
-          <li class="seal">
-            <svg class="seal__mark" viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="56" class="seal__ring"/>
-              <circle cx="60" cy="60" r="47" class="seal__ring seal__ring--inner"/>
-              <circle class="seal__icon" cx="60" cy="60" r="16"/>
-              <circle class="seal__icon" cx="60" cy="60" r="6"/>
-              <path class="seal__icon" d="M32 60h12M76 60h12"/>
-            </svg>
-            <h3 class="seal__title">Ursache sichtbar</h3>
-            <p class="seal__text">Die Rohrkamera zeigt das Problem, ohne Wände aufzustemmen</p>
-          </li>
-          <li class="seal">
-            <svg class="seal__mark" viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="56" class="seal__ring"/>
-              <circle cx="60" cy="60" r="47" class="seal__ring seal__ring--inner"/>
-              <circle class="seal__icon" cx="60" cy="60" r="20"/>
-              <path class="seal__icon" d="M60 48v12l8 6"/>
-            </svg>
-            <h3 class="seal__title">Rund um die Uhr</h3>
-            <p class="seal__text">Erreichbar an allen Tagen, auch am Wochenende und an Feiertagen</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ LEISTUNGEN ============ -->
-    <section class="section" id="leistungen" aria-labelledby="leistungen-title">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="section__title" id="leistungen-title">Was wir machen</h2>
-        </div>
-
-        <ul class="services">
-          <li class="service">
-            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h20a6 6 0 0 1 6 6v20M8 22h14a4 4 0 0 1 4 4v14"/><path d="M38 8l-4 6M42 14l-6 2"/></svg>
-            <h3 class="service__title">Akute Rohrreinigung</h3>
-            <p class="service__text">Verstopfter Abfluss in Küche, Bad, WC oder im Hauptkanal: Wir machen ihn wieder frei.</p>
-          </li>
-          <li class="service">
-            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18h40M4 30h40"/><path d="M12 24h6M24 24h6M36 24h4"/></svg>
-            <h3 class="service__title">Kanalreinigung und Spülung</h3>
-            <p class="service__text">Gründliche Reinigung von Abwasserleitungen mit Hochdruck, damit es gar nicht erst zu Schäden kommt.</p>
-          </li>
-          <li class="service">
-            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3"/></svg>
-            <h3 class="service__title">Kamera-Inspektion</h3>
-            <p class="service__text">Mit der Rohrkamera finden wir die Ursache, ohne Wände aufzustemmen.</p>
-          </li>
-          <li class="service">
-            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36l-4 8H10z"/><path d="M34 22v18"/><path d="M14 30l2 4M20 30l2 4"/></svg>
-            <h3 class="service__title">Regenrinnenreinigung</h3>
-            <p class="service__text">Freie Rinnen und Fallrohre schützen das Gebäude vor Feuchtigkeitsschäden.</p>
-          </li>
-          <li class="service">
-            <svg class="service__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6v14a10 10 0 0 0 20 0v-4"/><path d="M34 16V6"/><path d="M24 30v12"/></svg>
-            <h3 class="service__title">Geruchsverschluss reinigen</h3>
-            <p class="service__text">Wir reinigen Siphons fachgerecht, damit unangenehme Gerüche verschwinden.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ ABLAUF ============ -->
-    <section class="section section--mist" id="ablauf" aria-labelledby="ablauf-title">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="section__title" id="ablauf-title">So läuft ein Einsatz ab</h2>
-        </div>
-
         <ol class="steps">
-          <li class="step">
-            <h3 class="step__title">Sie rufen an</h3>
-            <p class="step__text">Sie schildern kurz, was los ist. Wir sagen Ihnen, wann wir da sein können.</p>
-          </li>
-          <li class="step">
-            <h3 class="step__title">Ursache finden</h3>
-            <p class="step__text">Vor Ort schauen wir uns die Leitung an, bei Bedarf mit der Kamera.</p>
-          </li>
-          <li class="step">
-            <h3 class="step__title">Rohr reinigen</h3>
-            <p class="step__text">Mit Maschine oder Hochdruck machen wir die Leitung wieder frei.</p>
-          </li>
-          <li class="step">
-            <h3 class="step__title">Abrechnen</h3>
-            <p class="step__text">Nach tatsächlichem Aufwand, zu den Preisen, die hier auf der Seite stehen.</p>
-          </li>
+          <li class="step"><h3>Sie rufen an</h3><p>Sie schildern kurz, was los ist. Wir sagen Ihnen, wann wir da sein können.</p></li>
+          <li class="step"><h3>Ursache finden</h3><p>Vor Ort schauen wir uns die Leitung an, bei Bedarf mit der Kamera.</p></li>
+          <li class="step"><h3>Rohr reinigen</h3><p>Mit Spirale oder Hochdruck machen wir die Leitung wieder frei.</p></li>
+          <li class="step"><h3>Abrechnen</h3><p>Nach tatsächlichem Aufwand, zu den Preisen, die auf dieser Seite stehen.</p></li>
         </ol>
       </div>
     </section>
 
+    <!-- ============ KAMERA-INSPEKTION ============ -->
+    <section class="section camera" id="kamera" aria-labelledby="kamera-title">
+      <div class="container camera__grid">
+        <div class="camera__media">
+          <figure class="camera__main">
+            <img src="assets/img/foto/kamerabild-rohr.webp" alt="Bild der Rohrkamera: Blick in ein Abwasserrohr mit Ablagerungen, 3,88 Meter tief" width="1130" height="700" loading="lazy">
+            <span class="ph-tag">Platzhalterbild</span>
+          </figure>
+          <figure class="camera__inset">
+            <img src="assets/img/foto/schacht-kamera-720.webp" alt="" width="720" height="718" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="camera__text">
+          <h2 class="section__title" id="kamera-title">Erst schauen, dann arbeiten</h2>
+          <p class="section__intro">
+            Die Kamera fährt durch die Leitung und zeigt, wo das Problem sitzt und was es ist: Fett, Wurzeln, ein Riss oder eine versetzte Muffe.
+          </p>
+          <ul class="checks">
+            <li>Kein Aufstemmen von Wänden oder Böden</li>
+            <li>Ursache sehen statt raten</li>
+            <li>Meterangabe zeigt, wo genau die Stelle liegt</li>
+          </ul>
+          <p class="camera__price"><strong>80&nbsp;€</strong> pauschal für die Kamera-Inspektion</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PREISE ============ -->
-    <section class="section" id="preise" aria-labelledby="preise-title">
+    <section class="section prices-section" id="preise" aria-labelledby="preise-title">
       <div class="container prices">
         <div class="prices__head">
-          <h2 class="section__title" id="preise-title">Preise</h2>
-          <p class="section__intro">
-            Abgerechnet wird nach tatsächlichem Aufwand und den Geräten, die wir wirklich brauchen.
-          </p>
-          <!-- TODO vor Livegang: mit Inhaber klären, ob Endpreise inkl. MwSt. oder Kleinunternehmer (§ 19 UStG) und Hinweis ergänzen -->
+          <h2 class="section__title" id="preise-title">Preise, die vorher feststehen</h2>
+          <p class="section__intro">Abgerechnet wird nach tatsächlichem Aufwand und den Geräten, die wir wirklich brauchen.</p>
+          <!-- TODO vor Livegang: Endpreise inkl. MwSt. oder Kleinunternehmer (§ 19 UStG)? Hinweis ergänzen -->
           <p class="prices__stand">Stand: 2.&nbsp;August 2026</p>
         </div>
 
@@ -300,13 +324,13 @@
     </section>
 
     <!-- ============ ÜBER UNS ============ -->
-    <section class="section section--mist" id="ueber" aria-labelledby="ueber-title">
+    <section class="section about-section" id="ueber" aria-labelledby="ueber-title">
       <div class="container about">
-        <!-- Foto folgt: Inhaber in Arbeitskleidung mit Firmenwagen. Dann das <div class="about__placeholder"> ersetzen durch
-             <img src="assets/img/inhaber.webp" alt="Özgür Yildirim vor dem Firmenwagen" width="800" height="1000" loading="lazy"> -->
+        <!-- Foto folgt: Porträt des Inhabers in Arbeitskleidung, Hochformat 4:5. Dann das <div class="about__placeholder">
+             ersetzen durch <img src="assets/img/foto/inhaber.webp" alt="Özgür Yildirim vor dem Firmenwagen" width="800" height="1000" loading="lazy"> -->
         <figure class="about__photo">
-          <div class="about__placeholder" role="img" aria-label="Platzhalter: Foto des Inhabers folgt">
-            <span>Foto folgt</span>
+          <div class="about__placeholder" role="img" aria-label="Platzhalter: Porträt des Inhabers folgt">
+            <span class="ph-tag">Porträt folgt</span>
           </div>
         </figure>
 
@@ -317,18 +341,18 @@
           </p>
           <p>
             Wenn Sie anrufen, landen Sie nicht bei einer Vermittlungs-Hotline, sondern direkt beim Betrieb.
-            Die Adresse steht im Impressum, die Preise stehen auf dieser Seite. So können Sie vorher prüfen, wen Sie ins Haus holen.
+            Adresse und Preise stehen offen auf dieser Seite. So wissen Sie vorher, wen Sie ins Haus holen.
           </p>
           <dl class="about__facts">
             <div><dt>Inhaber</dt><dd>Özgür Yildirim</dd></div>
             <div><dt>Firmensitz</dt><dd>Nordring 7, 76344 Eggenstein-Leopoldshafen</dd></div>
+            <div><dt>Telefon</dt><dd><a href="tel:+491773396020">0177 3396020</a></dd></div>
           </dl>
         </div>
       </div>
     </section>
 
-    <!-- ============ BEWERTUNGEN ============
-         Live von Google über server/bewertungen.mjs. Ohne Daten bleibt der Abschnitt unsichtbar. -->
+    <!-- ============ BEWERTUNGEN (live von Google, ohne Daten unsichtbar) ============ -->
     <section class="section reviews-section" id="bewertungen" aria-labelledby="bewertungen-title" hidden>
       <div class="container">
         <div class="reviews-head">
@@ -348,16 +372,18 @@
           </div>
         </div>
 
-        <p class="reviews-note">
-          Bewertungen von Google, sortiert nach Relevanz. Google stellt bis zu fünf Rezensionen zur Anzeige bereit.
-          <a id="g-all" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen</a>
-        </p>
-        <a class="btn btn--primary reviews-write" href="https://g.page/r/CTpOwDt_wQUFEBM/review" target="_blank" rel="noopener">Eigene Bewertung auf Google schreiben</a>
+        <div class="reviews-foot">
+          <p class="reviews-note">
+            Bewertungen von Google, sortiert nach Relevanz. Google stellt bis zu fünf Rezensionen zur Anzeige bereit.
+            <a id="g-all" target="_blank" rel="noopener">Alle Bewertungen auf Google lesen</a>
+          </p>
+          <a class="btn btn--primary" href="https://g.page/r/CTpOwDt_wQUFEBM/review" target="_blank" rel="noopener">Eigene Bewertung schreiben</a>
+        </div>
       </div>
     </section>
 
     <!-- ============ HÄUFIGE FRAGEN ============ -->
-    <section class="section section--mist" id="fragen" aria-labelledby="fragen-title">
+    <section class="section faq-section" id="fragen" aria-labelledby="fragen-title">
       <div class="container faq">
         <h2 class="section__title" id="fragen-title">Häufige Fragen</h2>
         <div class="faq__list">
@@ -410,17 +436,13 @@
             <dd>Schröck Rohrreinigung<br>Nordring 7<br>76344 Eggenstein-Leopoldshafen</dd>
           </div>
           <div>
-            <dt>Telefon</dt>
-            <dd><a href="tel:+491773396020">0177 3396020</a></dd>
+            <dt>Anfahrt</dt>
+            <!-- externer Link statt eingebetteter Karte: keine Daten an Google, solange niemand klickt -->
+            <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Nordring+7%2C+76344+Eggenstein-Leopoldshafen" target="_blank" rel="noopener">Route in Google Maps öffnen</a></dd>
           </div>
           <div>
             <dt>Zufrieden?</dt>
-            <!-- externer Link statt eingebetteter Karte: keine Daten an Google, solange niemand klickt -->
             <dd><a href="https://g.page/r/CTpOwDt_wQUFEBM/review" target="_blank" rel="noopener">Bewertung auf Google schreiben</a></dd>
-          </div>
-          <div>
-            <dt>Anfahrt</dt>
-            <dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Nordring+7%2C+76344+Eggenstein-Leopoldshafen" target="_blank" rel="noopener">Route in Google Maps öffnen</a></dd>
           </div>
         </dl>
       </div>
@@ -430,6 +452,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer__inner">
+      <img class="footer__logo" src="assets/img/logo-wortmarke.png" alt="Schröck" width="600" height="146" loading="lazy">
       <p>© 2026 Schröck Rohrreinigung, Inhaber Özgür Yildirim</p>
       <ul class="footer__links">
         <li><a href="impressum.html">Impressum</a></li>

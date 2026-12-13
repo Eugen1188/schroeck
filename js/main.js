@@ -54,3 +54,27 @@
   new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(hero);
   new IntersectionObserver(function (e) { contactVisible = e[0].isIntersecting; update(); }).observe(contact);
 })();
+
+/* ---------------------------------------------------------
+   5) Leistungen: das Bild links wechselt passend zur Leistung,
+   die gerade in der Bildschirmmitte steht.
+   --------------------------------------------------------- */
+(function () {
+  const list = document.querySelector('.services');
+  const images = document.querySelectorAll('.services-visual__frame img');
+  if (!list || !images.length || !('IntersectionObserver' in window)) return;
+  const items = list.querySelectorAll('.service');
+
+  function show(item) {
+    items.forEach((el) => el.classList.toggle('is-current', el === item));
+    images.forEach((img) => img.classList.toggle('is-active', img.dataset.for === item.dataset.visual));
+  }
+
+  // Beobachtet nur einen schmalen Streifen in der Mitte des Fensters
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) show(e.target); });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  items.forEach((el) => io.observe(el));
+  list.classList.add('is-tracking');
+  show(items[0]);
+})();
