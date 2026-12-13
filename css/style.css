@@ -598,3 +598,13 @@ h1, h2, h3 { margin: 0; }
   .about__grid { grid-template-columns: 1fr; }
   .about__photo { order: -1; }
 }
+
+/* Handy: Foto flacher und weniger gezoomt – ganze Szene sichtbar, schärfer */
+@media (max-width: 960px) {
+  .hero__media { height: min(86vw, 520px); }
+  .hero__media img { object-position: 62% 45%; }
+  .hero__media::after {
+    background: linear-gradient(180deg, rgba(7, 22, 42, .55) 0%, rgba(7, 22, 42, 0) 20%, rgba(7, 22, 42, 0) 45%, rgba(7, 22, 42, .75) 75%, #07162a 100%);
+  }
+  .hero__inner { padding-top: min(60vw, 360px); }
+}
