@@ -928,3 +928,43 @@ html, body { overflow-x: hidden; }
 .is-3d .g-review.is-center { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .5);
   box-shadow: 0 34px 70px -26px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .6), inset 1px 0 0 rgba(255, 255, 255, .18); }
 .is-3d .g-review__avatar { background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); }
+
+/* ===== Karussell v4: weißer Bereich, helle Glaskarten (Frosted Glass) ===== */
+/* Auf reinem Weiß sieht man Glas nicht. Deshalb liegen nur direkt hinter den Karten zwei
+   ruhige Farbflächen in Logo-Blau und -Grün – die Glaskarten zeigen sie verschwommen. */
+.reviews-section { color: var(--ink);
+  background:
+    radial-gradient(34% 46% at 36% 64%, rgba(26, 116, 232, .42), rgba(26, 116, 232, 0) 72%),
+    radial-gradient(30% 42% at 64% 58%, rgba(63, 155, 58, .34), rgba(63, 155, 58, 0) 72%),
+    #fff; }
+@media (max-width: 700px) {
+  .reviews-section { background:
+    radial-gradient(70% 26% at 30% 56%, rgba(26, 116, 232, .45), rgba(26, 116, 232, 0) 72%),
+    radial-gradient(60% 24% at 78% 52%, rgba(63, 155, 58, .36), rgba(63, 155, 58, 0) 72%),
+    #fff; }
+}
+.reviews-section .section__title { color: var(--ink); }
+.reviews-section .g-summary, .reviews-section .g-summary * { color: var(--muted); }
+.reviews-section .g-summary strong { color: var(--ink); }
+.reviews-section .reviews-note { color: var(--muted); }
+.reviews-section .reviews-note a { color: var(--blue); }
+
+.is-3d .g-review {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .45), rgba(255, 255, 255, .18));
+  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 24px 50px -24px rgba(10, 26, 46, .35), inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(255, 255, 255, .15); }
+.is-3d .g-review::before { background: linear-gradient(130deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 38%); }
+.is-3d .g-review.is-center { background: linear-gradient(145deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .25)); border-color: rgba(255, 255, 255, .95);
+  box-shadow: 0 34px 70px -28px rgba(10, 26, 46, .45), inset 0 1px 0 #fff; }
+.is-3d .g-review__name { color: var(--ink); }
+.is-3d .g-review__time { color: var(--muted); }
+.is-3d .g-review__text { color: var(--ink); text-shadow: none; }
+.is-3d .g-review__avatar { background: var(--blue); border: 0; color: #fff; }
+.is-3d .g-review .g-logo { background: transparent; padding: 0; }
+@media (min-width: 701px) {
+  .reviews-section { background:
+    radial-gradient(30% 34% at 38% 52%, rgba(26, 116, 232, .42), rgba(26, 116, 232, 0) 72%),
+    radial-gradient(26% 32% at 63% 50%, rgba(63, 155, 58, .34), rgba(63, 155, 58, 0) 72%),
+    #fff; }
+}
