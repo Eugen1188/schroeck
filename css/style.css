@@ -1001,3 +1001,12 @@ html, body { overflow-x: hidden; }
   .is-3d .g-review { width: 80vw; }
   .is-3d .g-review, .is-3d .g-review.is-center { background: linear-gradient(145deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .14)); }
 }
+
+/* Glas weißer: Das Blau hinter der Karte wird entsättigt und aufgehellt (statt verstärkt),
+   so wirkt die Scheibe klar-weiß und bleibt trotzdem durchsichtig. */
+.is-3d .g-review, .is-3d .g-review.is-center {
+  background: linear-gradient(145deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .22));
+  -webkit-backdrop-filter: blur(10px) saturate(45%) brightness(1.18); backdrop-filter: blur(10px) saturate(45%) brightness(1.18); }
+@media (max-width: 700px) {
+  .is-3d .g-review, .is-3d .g-review.is-center { background: linear-gradient(145deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .3)); }
+}
