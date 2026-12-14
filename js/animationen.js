@@ -21,7 +21,7 @@
   });
   gruppen.forEach(function (sel) {
     document.querySelectorAll(sel).forEach(function (el, i) {
-      el.style.setProperty('--d', (i * 90) + 'ms');   // gestaffelt: 0 ms, 90 ms, 180 ms …
+      el.style.setProperty('--d', Math.min(i, 4) * 60 + 'ms');   // gestaffelt: 0, 60, 120 … max. 240 ms
       ziele.push(el);
     });
   });
@@ -34,7 +34,7 @@
         io.unobserve(e.target);                         // nur einmal animieren
       }
     });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px 15% 0px', threshold: 0 }   // startet schon kurz bevor es sichtbar wird);
 
   ziele.forEach(function (el) {
     var r = el.getBoundingClientRect();

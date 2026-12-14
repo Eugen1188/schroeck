@@ -749,3 +749,15 @@ h1, h2, h3 { margin: 0; }
 }
 /* Vergrößertes Startbild beim Einblenden nicht über den Rand ragen lassen */
 .hero__media { overflow: hidden; }
+
+/* Kein seitliches Verrutschen am Handy: Inhalte, die beim Einfahren seitlich
+   starten, dürfen keine Breite über den Bildschirm hinaus erzeugen. */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+@media (max-width: 960px) {
+  .about__photo.reveal, .camera__media.reveal { translate: 0 28px; }
+}
+
+/* Einfahren ruhiger: kürzer, weniger Weg, nur Einblenden + kleines Gleiten */
+.reveal { translate: 0 14px; transition: opacity .55s ease-out, translate .55s var(--ease-out); transition-delay: var(--d, 0ms); }
+.about__photo.reveal, .camera__media.reveal { translate: 0 14px; }
