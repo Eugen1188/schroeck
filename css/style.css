@@ -802,3 +802,64 @@ html, body { overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) { .roll > span { transition: none; } }
 /* Laufband sitzt genau auf der Kante zwischen weißem und hellblauem Bereich */
 .marquee { background: linear-gradient(180deg, #fff 50%, var(--light) 50%); }
+
+/* ===================== Bewertungen: 3D-Glas-Karussell ===================== */
+/* Dunkler Hintergrund mit langsam wandernden Farbflächen (Logo-Blau und -Grün):
+   erst dadurch wirken die Karten wie Glas, weil man das Licht dahinter verschwommen sieht. */
+.reviews-section { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(120% 90% at 50% 0%, #0f2a4d 0%, #081629 60%, #050f1e 100%); color: var(--on-dark); }
+.reviews-section::before, .reviews-section::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); opacity: .55; pointer-events: none; }
+.reviews-section::before { width: 46vw; height: 46vw; left: 8%; top: 25%; background: #1a74e8; animation: glass-blob 22s ease-in-out infinite; }
+.reviews-section::after { width: 34vw; height: 34vw; right: 10%; top: 40%; background: #3f9b3a; opacity: .4; animation: glass-blob 28s ease-in-out infinite reverse; }
+@keyframes glass-blob { 0%, 100% { translate: 0 0; } 50% { translate: 12vw -6vw; } }
+.reviews-section .section__title { color: #fff; }
+.reviews-section .g-summary, .reviews-section .g-summary * { color: var(--on-dark); }
+.reviews-section .g-summary strong { color: #fff; }
+.reviews-section .reviews-note { color: var(--on-dark-muted); }
+.reviews-section .reviews-note a { color: var(--blue-light); }
+.reviews-section .reviews-fallback { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); backdrop-filter: blur(16px); }
+.reviews-section .reviews-fallback p { color: #fff; }
+.reviews-section .reviews-fallback .btn--outline { color: #fff; border-color: rgba(255, 255, 255, .7); }
+
+/* Bühne mit Tiefe */
+.carousel.is-3d { outline: none; }
+.is-3d .carousel__track { position: relative; display: block; overflow: visible; padding: 0; margin: 0; perspective: 1400px; perspective-origin: 50% 40%; transform-style: preserve-3d; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; scroll-snap-type: none; }
+.is-3d .carousel__track:active { cursor: grabbing; }
+
+/* Glaskarte */
+.is-3d .g-review { position: absolute; left: 50%; top: 4%; width: clamp(270px, 30vw, 390px); flex: none; margin: 0;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .2) 0%, rgba(255, 255, 255, .07) 45%, rgba(255, 255, 255, .04) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 22px;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .4), inset 0 -1px 0 rgba(255, 255, 255, .06);
+  transition: border-color .4s, box-shadow .4s; will-change: transform, opacity; backface-visibility: hidden; }
+/* Lichtreflex auf dem Glas */
+.is-3d .g-review::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .08) 100%); }
+.is-3d .g-review.is-center { border-color: rgba(255, 255, 255, .45);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .85), 0 0 0 1px rgba(78, 163, 255, .25), 0 0 60px -10px rgba(26, 116, 232, .55), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.is-3d .g-review__name { color: #fff; }
+.is-3d .g-review__time { color: var(--on-dark-muted); }
+.is-3d .g-review__text { color: var(--on-dark); }
+.is-3d .g-review__more { color: var(--blue-light); }
+.is-3d .g-review .g-logo { background: #fff; border-radius: 50%; padding: 3px; width: 26px; height: 26px; }
+
+/* Bedienung */
+.is-3d .carousel__controls { justify-content: center; align-items: center; margin-top: .5rem; flex-wrap: wrap; }
+.is-3d .carousel__btn { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(10px); }
+.is-3d .carousel__btn:hover { background: var(--blue); }
+.carousel__hint { flex-basis: 100%; text-align: center; margin: .6rem 0 0; min-height: 1.3em; font-size: .85rem; color: var(--on-dark-muted); }
+.carousel.is-3d:focus-visible .carousel__track { outline: 2px solid var(--blue-light); outline-offset: 8px; border-radius: 24px; }
+
+@media (max-width: 700px) {
+  .is-3d .g-review { width: 78vw; padding: 1.4rem; }
+  .reviews-section::before { width: 90vw; height: 90vw; left: -20%; }
+  .reviews-section::after { width: 70vw; height: 70vw; right: -20%; }
+}
+@media (prefers-reduced-motion: reduce) { .reviews-section::before, .reviews-section::after { animation: none; } }
+/* Glas lesbarer: kräftiger getönt, Unschärfe wirkt jetzt auch auf Karten dahinter
+   (keine 3D-Gruppe mehr, die Tiefe kommt pro Karte über perspective()). */
+.is-3d .carousel__track { transform-style: flat; perspective: none; }
+.is-3d .g-review { background: linear-gradient(140deg, rgba(40, 80, 140, .45) 0%, rgba(15, 35, 70, .55) 55%, rgba(10, 25, 50, .6) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); }
+.is-3d .g-review__text { font-size: .98rem; line-height: 1.6; }
+@media (max-width: 700px) { .is-3d .g-review__text { font-size: .95rem; } }

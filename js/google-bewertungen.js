@@ -135,38 +135,136 @@
     setupCarousel();
   }
 
-  // ---------- Karussell ----------
+  // ---------- Karussell (3D-Glas) ----------
+  // Die Karten stehen im Halbkreis: die mittlere groß und vorne, die seitlichen kleiner,
+  // gedreht und weiter hinten. "pos" ist die Karte in der Mitte als Kommazahl, so kann das
+  // Karussell stufenlos laufen. Ziehen/Wischen bewegt es, Tippen hält es an oder startet es.
   function setupCarousel() {
-    const cards = track.children;
+    const cards = Array.from(track.children);
+    const n = cards.length;
     const controls = carousel.querySelector('.carousel__controls');
-    if (cards.length < 2) { controls.hidden = true; return; }
+    if (n < 2) { controls.hidden = true; return; }
 
-    const step = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
-    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    carousel.classList.add('is-3d');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const HOLD = 3200;                  // so lange bleibt eine Bewertung zum Lesen in der Mitte (ms)
+    let pos = 0, dir = 1;               // dir 1 = Karten laufen von rechts nach links
+    let target = null;                  // Ziel beim Einrasten auf eine Karte
+    let paused = reduce, hover = false, inView = false, resumeAt = 0, nextStep = 0, ease = 7;
+    let spacing = 300;
 
-    function go(dir) {
-      if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });       // am Ende wieder vorne anfangen
-      else if (dir < 0 && track.scrollLeft < 4) track.scrollTo({ left: track.scrollWidth, behavior: 'smooth' });
-      else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+    // Hinweis "Angehalten"
+    const hint = document.createElement('p');
+    hint.className = 'carousel__hint';
+    hint.setAttribute('aria-live', 'polite');
+    controls.appendChild(hint);
+    function setPaused(v) {
+      paused = v;
+      hint.textContent = v ? 'Angehalten – tippen zum Weiterlaufen' : '';
     }
+
+    function measure() {
+      const w = cards[0].offsetWidth;
+      spacing = w * (window.innerWidth < 700 ? 1.0 : 0.8);   // am Handy überlappen sich die Karten nicht
+      const h = Math.max.apply(null, cards.map((c) => c.offsetHeight));
+      track.style.height = Math.ceil(h * 1.12) + 'px';
+    }
+
+    function layout() {
+      let center = 0, best = 9;
+      cards.forEach(function (card, i) {
+        let o = ((i - pos) % n + n) % n;         // Abstand zur Mitte, im Kreis
+        if (o > n / 2) o -= n;
+        const a = Math.abs(o);
+        const scale = a < 1 ? 1.08 - 0.2 * a : Math.max(0.6, 0.88 - 0.1 * (a - 1));
+        const x = o * spacing;
+        const z = -a * 140;
+        const rot = Math.max(-35, Math.min(35, -o * 24));
+        const edge = n / 2 - 0.3;                // ganz außen ausblenden (dort springt die Karte die Seite)
+        const opacity = a > edge ? 0 : Math.min(1, 1.25 - a * 0.28);
+        card.style.transform = 'perspective(1400px) translateX(-50%) translateX(' + x.toFixed(1) + 'px) translateZ(' + z.toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(100 - Math.round(a * 10));
+        card.style.filter = a > 0.6 ? 'saturate(.85)' : '';
+        if (a < best) { best = a; center = i; }
+      });
+      cards.forEach((c, i) => c.classList.toggle('is-center', i === center));
+    }
+
+    // Animationsschleife
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (target !== null) {
+        pos += (target - pos) * Math.min(1, dt * ease);   // weich zur Zielkarte gleiten
+        if (Math.abs(target - pos) < 0.002) { pos = target; target = null; ease = 7; nextStep = now + HOLD; }
+      } else if (!paused && !dragging && !hover && inView && !document.hidden && now > resumeAt && now > nextStep) {
+        // automatisch: langsam zur nächsten Karte gleiten (rechts → links), dort kurz zum Lesen halten
+        ease = 2.6;
+        target = Math.round(pos) + dir;
+      }
+      layout();
+      requestAnimationFrame(frame);
+    }
+
+    // Ziehen / Wischen / Tippen
+    let dragging = false, startX = 0, startPos = 0, moved = false, lastX = 0, lastT = 0, vx = 0;
+    track.addEventListener('pointerdown', function (e) {
+      dragging = true; moved = false; target = null;
+      startX = lastX = e.clientX; startPos = pos; lastT = performance.now(); vx = 0;
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) moved = true;
+      pos = startPos - dx / spacing;
+      const t = performance.now();
+      vx = (e.clientX - lastX) / Math.max(1, t - lastT); lastX = e.clientX; lastT = t;
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      if (!moved) {                               // Tippen: anhalten oder weiterlaufen
+        if (e.target.closest('a')) return;        // Links in der Karte normal öffnen
+        setPaused(!paused);
+        return;
+      }
+      // Wischen: in Wischrichtung weiterlaufen, mit etwas Schwung auf die nächste Karte einrasten
+      const fling = -vx * 220 / spacing;
+      dir = (pos - startPos + fling) >= 0 ? 1 : -1;
+      target = Math.round(pos + Math.max(-1, Math.min(1, fling)));
+      resumeAt = performance.now() + 1800;
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    // Links in Karten nicht durch Ziehen auslösen
+    track.addEventListener('click', function (e) { if (moved) e.preventDefault(); }, true);
+
+    // Pfeile: eine Karte weiter, Laufrichtung wechselt mit
     controls.addEventListener('click', function (e) {
       const btn = e.target.closest('[data-dir]');
-      if (btn) { go(Number(btn.dataset.dir)); restart(); }
+      if (!btn) return;
+      dir = Number(btn.dataset.dir);
+      target = Math.round(pos) + dir;
+      resumeAt = performance.now() + 2500;
+    });
+    // Tastatur
+    carousel.tabIndex = 0;
+    carousel.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        dir = e.key === 'ArrowRight' ? 1 : -1; target = Math.round(pos) + dir; resumeAt = performance.now() + 2500;
+      } else if (e.key === ' ') { e.preventDefault(); setPaused(!paused); }
     });
 
-    // automatisch weiterlaufen – pausiert bei Maus darüber, Fokus, verstecktem Tab
-    // und wenn das Karussell nicht im Bild ist. Bei "Bewegung reduzieren" aus.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let timer = null, paused = false, inView = false;
-    function tick() { if (!paused && inView && !document.hidden) go(1); }
-    function restart() { clearInterval(timer); timer = setInterval(tick, 6000); }
-    carousel.addEventListener('mouseenter', () => paused = true);
-    carousel.addEventListener('mouseleave', () => paused = false);
-    carousel.addEventListener('focusin', () => paused = true);
-    carousel.addEventListener('focusout', () => paused = false);
-    track.addEventListener('pointerdown', () => { paused = true; setTimeout(() => paused = false, 8000); });
-    new IntersectionObserver((e) => { inView = e[0].isIntersecting; }, { threshold: 0.4 }).observe(carousel);
-    restart();
+    if (window.matchMedia('(hover: hover)').matches) {
+      track.addEventListener('mouseenter', () => hover = true);
+      track.addEventListener('mouseleave', () => hover = false);
+    }
+    new IntersectionObserver((e) => { inView = e[0].isIntersecting; }, { threshold: 0.2 }).observe(carousel);
+    window.addEventListener('resize', measure);
+    measure(); layout();
+    requestAnimationFrame(frame);
   }
 
   // ---------- Daten laden ----------
