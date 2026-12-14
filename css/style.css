@@ -683,3 +683,18 @@ h1, h2, h3 { margin: 0; }
 .nav__logo-sub, .footer__brand span { font-size: .5rem; letter-spacing: .085em; }
 @media (max-width: 960px) { .nav__logo img { width: 150px; } .nav__logo-sub { font-size: .44rem; } }
 .nav__logo-sub, .footer__brand span { color: #fff; }
+
+/* Preisvergleich mit ADAC-Richtwerten */
+.price-compare { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: center; margin-top: 1.25rem; padding: 1.75rem; border-radius: var(--radius); background: var(--navy); color: var(--on-dark); }
+.price-compare h3 { color: #fff; font-size: 1.15rem; font-weight: 800; margin: 0 0 .5rem; }
+.price-compare p { margin: 0 0 .6rem; color: var(--on-dark); line-height: 1.6; }
+.price-compare strong { color: #fff; }
+.price-compare__source { font-size: .82rem; color: var(--on-dark-muted) !important; margin: 0 !important; }
+.price-compare__source a { color: var(--blue-light); }
+.price-range { margin: 0; }
+.price-range__labels { display: flex; justify-content: space-between; gap: .5rem; font-size: .8rem; font-weight: 600; color: var(--on-dark-muted); margin-bottom: .6rem; }
+.price-range__labels span:nth-child(2) { text-align: center; }
+.price-range__track { position: relative; height: 14px; border-radius: 99px; background: linear-gradient(90deg, rgba(78, 163, 255, .35), rgba(78, 163, 255, .12)); border: 1px solid rgba(255, 255, 255, .15); margin-bottom: 2.4rem; }
+.price-range__marker { position: absolute; left: var(--pos); top: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; transform: translate(-50%, -50%); box-shadow: 0 0 0 6px rgba(26, 116, 232, .3); }
+.price-range__marker b { position: absolute; top: calc(100% + .55rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .9rem; color: #fff; }
+@media (max-width: 860px) { .price-compare { grid-template-columns: 1fr; } }
