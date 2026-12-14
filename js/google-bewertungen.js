@@ -16,6 +16,11 @@
   const carousel = document.getElementById('g-carousel');
   const preview = new URLSearchParams(location.search).get('vorschau') === 'bewertungen';
 
+  // VORÜBERGEHEND: Solange die Live-Verbindung zu Google fehlt, Platzhalter im Karussell zeigen,
+  // damit man das Design sieht. Sie sind auf der Seite deutlich als Beispiel markiert.
+  // !!! Vor dem echten Start (eigene Domain) auf false setzen oder Live-Daten einrichten !!!
+  const PLATZHALTER_ANZEIGEN = true;
+
   // Google-"G" (Pflicht: Google als Quelle sichtbar machen)
   const G = '<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true">' +
     '<path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>' +
@@ -67,9 +72,11 @@
     const label = `${fmt(data.rating)} von 5 Sternen bei Google, ${data.count} Bewertungen`;
 
     // 1) Emblem im Startbereich
-    renderBadge(data.rating, data.count, data.preview);
-    badge.href = '#bewertungen';
-    badge.removeAttribute('target');
+    if (!data.preview) {                    // erfundene Note nie im Startbereich zeigen
+      renderBadge(data.rating, data.count, false);
+      badge.href = '#bewertungen';
+      badge.removeAttribute('target');
+    }
 
     // 2) Zusammenfassung über dem Karussell
     summary.innerHTML = G;
@@ -163,18 +170,28 @@
   }
 
   // ---------- Daten laden ----------
-  if (preview) {
-    const p = (n) => ({ author: 'Name ' + n, rating: 5, time: 'vor X Wochen', text: 'Platzhalter: Hier erscheint später eine echte Google-Bewertung. Der Text wird automatisch von Google übernommen, sobald der Server-Baustein eingerichtet ist.', url: null });
-    render({ preview: true, rating: 4.9, count: 23, url: null, reviews: [p(1), p(2), p(3), p(4), p(5)] });
-    return;
+  // Beispieltexte nur zur Gestaltung – keine echten Kundenbewertungen
+  function platzhalter() {
+    const b = (name, time, text) => ({ author: name, rating: 5, time: time, text: text, url: null });
+    render({ preview: true, rating: 4.9, count: 23, url: null, reviews: [
+      b('Beispielkunde A.', 'vor 2 Wochen', 'Beispieltext: Abfluss in der Küche war komplett dicht. Anruf am Abend, eine Stunde später war jemand da. Sauber gearbeitet und den Preis vorher genannt.'),
+      b('Beispielkunde B.', 'vor 1 Monat', 'Beispieltext: Kamera-Inspektion der Grundleitung. Man hat mir am Monitor genau gezeigt, wo die Wurzeln sitzen. Sehr kompetent und freundlich.'),
+      b('Beispielkunde C.', 'vor 2 Monaten', 'Beispieltext: Schnelle Hilfe am Wochenende, faire Abrechnung ohne versteckte Kosten. Gerne wieder.'),
+      b('Beispielkunde D.', 'vor 3 Monaten', 'Beispieltext: Toilette verstopft, Problem in 30 Minuten gelöst. Alles erklärt und hinterher sauber gemacht.'),
+      b('Beispielkunde E.', 'vor 5 Monaten', 'Beispieltext: Hochdruckspülung im Mehrfamilienhaus. Termin wurde eingehalten, Ergebnis top.')
+    ] });
   }
+
+  if (preview) { platzhalter(); return; }
 
   fetch('/api/bewertungen', { headers: { Accept: 'application/json' } })
     .then((r) => r.ok ? r.json() : null)
     .then(function (data) {
-      if (data && data.rating && data.count) render(data); else showFallback();
+      if (data && data.rating && data.count) render(data);
+      else if (PLATZHALTER_ANZEIGEN) platzhalter();
+      else showFallback();
     })
-    .catch(showFallback);
+    .catch(function () { if (PLATZHALTER_ANZEIGEN) platzhalter(); else showFallback(); });
 
   // Ohne Live-Daten: Abschnitt trotzdem zeigen, aber nur mit Verweis auf das echte Google-Profil
   function showFallback() {

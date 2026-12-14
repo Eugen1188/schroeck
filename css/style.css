@@ -776,3 +776,8 @@ html, body { overflow-x: hidden; }
 .reviews-fallback .btn--outline { color: var(--ink); border-color: var(--ink); background: transparent; }
 .reviews-fallback .btn--outline:hover { background: var(--ink); color: #fff; }
 @media (max-width: 600px) { .reviews-fallback .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; } }
+
+/* Platzhalter-Bewertungen: Text wie echt darstellen (fürs Design), aber klar als Beispiel kennzeichnen */
+.g-review--preview { position: relative; }
+.g-review--preview .g-review__text { color: inherit; font-style: normal; }
+.g-review--preview::after { content: "Beispiel"; position: absolute; right: 1rem; bottom: .9rem; font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: #8a5a00; background: #fff4d6; border-radius: 6px; padding: .2rem .5rem; }

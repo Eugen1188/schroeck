@@ -128,3 +128,7 @@ Bei jedem Push auf `main` lädt `.github/workflows/deploy.yml` die Seite per rsy
 Was nicht hochgeladen wird, steht in `.deployignore` (u. a. `server/`, `README.md`).
 Solange die Secrets fehlen, wird der Schritt übersprungen (kein Fehler).
 Manuell starten: GitHub → Actions → „Auf Server veröffentlichen“ → Run workflow.
+
+> **Achtung vor dem echten Start:** In `js/google-bewertungen.js` steht `PLATZHALTER_ANZEIGEN = true`.
+> Solange keine Live-Daten von Google kommen, zeigt das Karussell deshalb als „Beispiel“ markierte Platzhalter.
+> Vor dem Livegang mit eigener Domain: Live-Daten einrichten oder auf `false` setzen.
