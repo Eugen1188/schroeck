@@ -982,3 +982,6 @@ html, body { overflow-x: hidden; }
 @media (max-width: 700px) {
   .is-3d .g-review, .is-3d .g-review.is-center { background: linear-gradient(145deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .42)); }
 }
+/* Hintergrund hinter den Glaskarten: Wasser mit Luftblasen (KI-Bild) */
+.carousel.is-3d::before { background-image: url("../assets/img/foto/wasser-hintergrund.webp"); background-position: center 45%; }
+@media (max-width: 700px) { .carousel.is-3d::before { background-image: url("../assets/img/foto/wasser-hintergrund-mobil.webp"); background-position: center; } }
