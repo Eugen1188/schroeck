@@ -781,3 +781,24 @@ html, body { overflow-x: hidden; }
 .g-review--preview { position: relative; }
 .g-review--preview .g-review__text { color: inherit; font-style: normal; }
 .g-review--preview::after { content: "Beispiel"; position: absolute; right: 1rem; bottom: .9rem; font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: #8a5a00; background: #fff4d6; border-radius: 6px; padding: .2rem .5rem; }
+
+/* ===== Laufband (aus dem Portfolio übernommen, in Schröck-Farben) ===== */
+.marquee { position: relative; overflow: hidden; padding: 2.2rem 0; margin: -1rem 0; background: var(--light); }
+.marquee__band { rotate: -2deg; background: linear-gradient(90deg, #0f55b8, var(--blue) 50%, #0f55b8); box-shadow: 0 18px 40px -20px rgba(10, 26, 46, .45); width: 110%; margin-left: -5%; }
+.marquee__track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee__group { display: flex; align-items: center; flex: none; }
+.marquee__item { padding: 1.05rem 1.6rem; font-size: clamp(1.05rem, .9rem + .6vw, 1.45rem); font-weight: 700; color: #fff; white-space: nowrap; letter-spacing: .01em; }
+.marquee__dot { width: 8px; height: 8px; border-radius: 50%; background: #7cc4ff; flex: none; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+
+/* ===== Button-Text rollt beim Überfahren (wie im Portfolio) ===== */
+.roll { display: inline-grid; overflow: hidden; line-height: 1.25; vertical-align: bottom; }
+.roll > span { grid-area: 1 / 1; transition: transform .45s var(--ease-out); }
+.roll > span + span { transform: translateY(110%); }
+.btn:hover .roll > span:first-child, .btn:focus-visible .roll > span:first-child { transform: translateY(-110%); }
+.btn:hover .roll > span + span, .btn:focus-visible .roll > span + span { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .roll > span { transition: none; } }
+/* Laufband sitzt genau auf der Kante zwischen weißem und hellblauem Bereich */
+.marquee { background: linear-gradient(180deg, #fff 50%, var(--light) 50%); }

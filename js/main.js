@@ -78,3 +78,21 @@
   list.classList.add('is-tracking');
   show(items[0]);
 })();
+
+
+// Button-Text rollt beim Überfahren: Text wird verdoppelt, die Kopie gleitet von unten nach.
+// Nur für Buttons mit reinem Text (keine Icons/Zeilen), Kopie ist für Screenreader unsichtbar.
+(function () {
+  if (!window.matchMedia('(hover: hover)').matches) return;   // am Handy gibt es kein Überfahren
+  document.querySelectorAll('.btn').forEach(function (btn) {
+    if (btn.children.length || !btn.textContent.trim()) return;
+    var text = btn.textContent.trim();
+    btn.textContent = '';
+    var roll = document.createElement('span');
+    roll.className = 'roll';
+    var a = document.createElement('span'); a.textContent = text;
+    var b = document.createElement('span'); b.textContent = text; b.setAttribute('aria-hidden', 'true');
+    roll.append(a, b);
+    btn.appendChild(roll);
+  });
+})();
