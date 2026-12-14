@@ -34,7 +34,7 @@
         io.unobserve(e.target);                         // nur einmal animieren
       }
     });
-  }, { rootMargin: '0px 0px 15% 0px', threshold: 0 }   // startet schon kurz bevor es sichtbar wird);
+  }, { rootMargin: '0px 0px 15% 0px', threshold: 0 });   // startet schon kurz bevor es sichtbar wird
 
   ziele.forEach(function (el) {
     var r = el.getBoundingClientRect();
