@@ -147,10 +147,10 @@
 
     carousel.classList.add('is-3d');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const HOLD = 3200;                  // so lange bleibt eine Bewertung zum Lesen in der Mitte (ms)
-    let pos = 0, dir = 1;               // dir 1 = Karten laufen von rechts nach links
+    const SPEED = 0.11;                 // Karten pro Sekunde: läuft ständig, aber langsam genug zum Mitlesen
+    let pos = 0, dir = -1;              // dir -1 = Karten wandern von links nach rechts
     let target = null;                  // Ziel beim Einrasten auf eine Karte
-    let paused = reduce, hover = false, inView = false, resumeAt = 0, nextStep = 0, ease = 7;
+    let paused = reduce, hover = false, inView = false, resumeAt = 0;
     let spacing = 300;
 
     // Hinweis "Angehalten"
@@ -196,12 +196,10 @@
     function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (target !== null) {
-        pos += (target - pos) * Math.min(1, dt * ease);   // weich zur Zielkarte gleiten
-        if (Math.abs(target - pos) < 0.002) { pos = target; target = null; ease = 7; nextStep = now + HOLD; }
-      } else if (!paused && !dragging && !hover && inView && !document.hidden && now > resumeAt && now > nextStep) {
-        // automatisch: langsam zur nächsten Karte gleiten (rechts → links), dort kurz zum Lesen halten
-        ease = 2.6;
-        target = Math.round(pos) + dir;
+        pos += (target - pos) * Math.min(1, dt * 7);   // nach Pfeil/Wischen weich einrasten
+        if (Math.abs(target - pos) < 0.002) { pos = target; target = null; }
+      } else if (!paused && !dragging && !hover && inView && !document.hidden && now > resumeAt) {
+        pos += dir * SPEED * dt;                        // ständiges, gleichmäßiges Wandern
       }
       layout();
       requestAnimationFrame(frame);

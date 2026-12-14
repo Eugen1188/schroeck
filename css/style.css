@@ -863,3 +863,43 @@ html, body { overflow-x: hidden; }
   -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); }
 .is-3d .g-review__text { font-size: .98rem; line-height: 1.6; }
 @media (max-width: 700px) { .is-3d .g-review__text { font-size: .95rem; } }
+
+/* Glas wie in der Vorlage: hell mattiert und klar durchsichtig statt dunkel getönt */
+.reviews-section { background: radial-gradient(110% 80% at 50% 10%, #1b3f73 0%, #0d2546 45%, #071527 100%); }
+.reviews-section::before { opacity: .7; }
+.reviews-section::after { opacity: .5; }
+.is-3d .g-review {
+  background: linear-gradient(150deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .1) 40%, rgba(255, 255, 255, .06) 100%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%) brightness(1.08); backdrop-filter: blur(26px) saturate(170%) brightness(1.08);
+  border: 1px solid rgba(255, 255, 255, .32);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .6), inset 0 1px 1px rgba(255, 255, 255, .55), inset 0 0 30px rgba(255, 255, 255, .06); }
+.is-3d .g-review::before { background: linear-gradient(120deg, rgba(255, 255, 255, .35) 0%, rgba(255, 255, 255, .06) 28%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, .1) 100%); }
+.is-3d .g-review.is-center { border-color: rgba(255, 255, 255, .6);
+  box-shadow: 0 40px 80px -28px rgba(0, 0, 0, .7), 0 0 50px -12px rgba(120, 190, 255, .55), inset 0 1px 1px rgba(255, 255, 255, .7), inset 0 0 40px rgba(255, 255, 255, .1); }
+.is-3d .g-review__text { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+.is-3d .g-review__time { color: rgba(255, 255, 255, .7); }
+/* Farbflächen als weiche Verläufe statt Unschärfe-Filter: sonst zeigt das Glas harte Kanten */
+.reviews-section::before, .reviews-section::after { filter: none; border-radius: 0; }
+.reviews-section::before { background: radial-gradient(closest-side, rgba(26, 116, 232, .95), rgba(26, 116, 232, .35) 55%, rgba(26, 116, 232, 0)); opacity: .75; }
+.reviews-section::after { background: radial-gradient(closest-side, rgba(63, 155, 58, .9), rgba(63, 155, 58, .3) 55%, rgba(63, 155, 58, 0)); opacity: .55; }
+/* Farbflächen direkt im Hintergrund der Sektion (keine eigenen Ebenen) – so bleibt das Glas sauber */
+.reviews-section::before, .reviews-section::after { content: none; }
+.reviews-section {
+  background:
+    radial-gradient(38vw 38vw at var(--b1x, 28%) var(--b1y, 62%), rgba(26, 116, 232, .75), rgba(26, 116, 232, 0) 70%),
+    radial-gradient(30vw 30vw at var(--b2x, 76%) var(--b2y, 70%), rgba(63, 155, 58, .5), rgba(63, 155, 58, 0) 70%),
+    radial-gradient(110% 80% at 50% 10%, #1b3f73 0%, #0d2546 45%, #071527 100%);
+  animation: glass-bg 24s ease-in-out infinite alternate;
+}
+@property --b1x { syntax: "<percentage>"; inherits: false; initial-value: 28%; }
+@property --b1y { syntax: "<percentage>"; inherits: false; initial-value: 62%; }
+@property --b2x { syntax: "<percentage>"; inherits: false; initial-value: 76%; }
+@property --b2y { syntax: "<percentage>"; inherits: false; initial-value: 70%; }
+@keyframes glass-bg { 0% { --b1x: 22%; --b1y: 60%; --b2x: 80%; --b2y: 72%; } 100% { --b1x: 62%; --b1y: 48%; --b2x: 40%; --b2y: 78%; } }
+@media (max-width: 700px) {
+  .reviews-section { background:
+    radial-gradient(90vw 90vw at var(--b1x, 20%) var(--b1y, 60%), rgba(26, 116, 232, .75), rgba(26, 116, 232, 0) 70%),
+    radial-gradient(70vw 70vw at var(--b2x, 85%) var(--b2y, 70%), rgba(63, 155, 58, .5), rgba(63, 155, 58, 0) 70%),
+    radial-gradient(110% 80% at 50% 10%, #1b3f73 0%, #0d2546 45%, #071527 100%); }
+}
+@media (prefers-reduced-motion: reduce) { .reviews-section { animation: none; } }
