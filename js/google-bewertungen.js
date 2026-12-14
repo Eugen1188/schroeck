@@ -167,11 +167,11 @@
         let o = ((i - pos) % n + n) % n;
         if (o > n / 2) o -= n;
         const a = Math.abs(o);
-        const scale = a < 1 ? 1.08 - 0.2 * a : Math.max(0.6, 0.88 - 0.1 * (a - 1));
-        const rot = Math.max(-35, Math.min(35, -o * 24));
+        const scale = a < 1 ? 1.1 - 0.26 * a : Math.max(0.55, 0.84 - 0.12 * (a - 1));
+        const rot = Math.max(-52, Math.min(52, -o * 38));     // stärker gedreht = mehr 3D
         const opacity = a > n / 2 - 0.3 ? 0 : Math.min(1, 1.25 - a * 0.28);
-        card.style.transform = 'perspective(1400px) translateX(-50%) translateX(' + (o * spacing).toFixed(1) +
-          'px) translateZ(' + (-a * 140).toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
+        card.style.transform = 'perspective(1000px) translateX(-50%) translateX(' + (o * spacing).toFixed(1) +
+          'px) translateZ(' + (-a * 220).toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg) scale(' + scale.toFixed(3) + ')';
         card.style.opacity = opacity.toFixed(3);
         card.style.zIndex = String(100 - Math.round(a * 10));
         if (a < best) { best = a; center = i; }
