@@ -761,3 +761,10 @@ html, body { overflow-x: hidden; }
 /* Einfahren ruhiger: kürzer, weniger Weg, nur Einblenden + kleines Gleiten */
 .reveal { translate: 0 14px; transition: opacity .55s ease-out, translate .55s var(--ease-out); transition-delay: var(--d, 0ms); }
 .about__photo.reveal, .camera__media.reveal { translate: 0 14px; }
+
+/* Einfahren deutlich sichtbar: Fenster gleiten von unten herein und wachsen leicht auf volle Größe */
+.reveal { opacity: 0; translate: 0 48px; scale: .96; transition: opacity .7s ease-out, translate .8s var(--ease-out), scale .8s var(--ease-out); transition-delay: var(--d, 0ms); }
+.reveal.is-in { opacity: 1; translate: 0 0; scale: 1; }
+.about__photo.reveal, .camera__media.reveal { translate: 0 48px; }
+.section__head.reveal, .flow__head > .reveal, .faq > div.reveal, .about__text.reveal, .camera__text.reveal, .gallery-intro.reveal { scale: 1; translate: 0 32px; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; translate: none; scale: 1; transition: none; } }
