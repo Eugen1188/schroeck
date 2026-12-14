@@ -47,6 +47,13 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
 
+      - name: Versionsnummer an CSS/JS hängen (Browser laden sonst alte Dateien aus dem Cache)
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          V="${GITHUB_SHA::8}"
+          sed -i "s/?v=dev/?v=$V/g" index.html impressum.html datenschutz.html
+          grep -c "?v=$V" index.html
+
       - name: Dateien hochladen
         if: steps.check.outputs.skip != 'true'
         env:
