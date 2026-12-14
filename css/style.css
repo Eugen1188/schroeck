@@ -968,3 +968,17 @@ html, body { overflow-x: hidden; }
     radial-gradient(26% 32% at 63% 50%, rgba(63, 155, 58, .34), rgba(63, 155, 58, 0) 72%),
     #fff; }
 }
+
+/* ===== Karussell v5: Foto hinter den Glaskarten (Beispielfoto, später echtes Einsatzfoto) ===== */
+.reviews-section { background: #fff; }
+.carousel.is-3d { position: relative; padding-block: clamp(2.5rem, 5vw, 4rem); margin-block: .5rem; }
+.carousel.is-3d::before { content: ""; position: absolute; z-index: 0; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0;
+  background: url("../assets/img/foto/hero-desktop.webp") center 55% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%); }
+.carousel.is-3d .carousel__track { z-index: 1; }
+@media (max-width: 700px) { .carousel.is-3d::before { background-image: url("../assets/img/foto/hero-mobil.webp"); background-position: center; } }
+/* Handy: Glas etwas dichter, damit Text auch über unruhigen Fotostellen sicher lesbar bleibt */
+@media (max-width: 700px) {
+  .is-3d .g-review, .is-3d .g-review.is-center { background: linear-gradient(145deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .42)); }
+}
