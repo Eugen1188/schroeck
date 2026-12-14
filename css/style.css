@@ -768,3 +768,11 @@ html, body { overflow-x: hidden; }
 .about__photo.reveal, .camera__media.reveal { translate: 0 48px; }
 .section__head.reveal, .flow__head > .reveal, .faq > div.reveal, .about__text.reveal, .camera__text.reveal, .gallery-intro.reveal { scale: 1; translate: 0 32px; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; translate: none; scale: 1; transition: none; } }
+
+/* Bewertungen: Ersatz-Kasten ohne Live-Daten */
+.reviews-fallback { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding: 1.5rem 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; margin-bottom: 1.5rem; }
+.reviews-fallback .g-logo { width: 40px; height: 40px; flex: none; }
+.reviews-fallback p { flex: 1 1 260px; margin: 0; font-size: 1.05rem; color: var(--ink); }
+.reviews-fallback .btn--outline { color: var(--ink); border-color: var(--ink); background: transparent; }
+.reviews-fallback .btn--outline:hover { background: var(--ink); color: #fff; }
+@media (max-width: 600px) { .reviews-fallback .btn { width: 100%; justify-content: center; white-space: normal; text-align: center; } }

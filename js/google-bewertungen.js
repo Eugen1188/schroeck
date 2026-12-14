@@ -171,6 +171,19 @@
 
   fetch('/api/bewertungen', { headers: { Accept: 'application/json' } })
     .then((r) => r.ok ? r.json() : null)
-    .then(render)
-    .catch(function () { /* keine Daten → Abschnitt bleibt unsichtbar */ });
+    .then(function (data) {
+      if (data && data.rating && data.count) render(data); else showFallback();
+    })
+    .catch(showFallback);
+
+  // Ohne Live-Daten: Abschnitt trotzdem zeigen, aber nur mit Verweis auf das echte Google-Profil
+  function showFallback() {
+    if (!section) return;
+    carousel.hidden = true;
+    const note = section.querySelector('.reviews-note');
+    if (note) note.hidden = true;
+    const fb = document.getElementById('g-fallback');
+    if (fb) fb.hidden = false;
+    section.hidden = false;
+  }
 })();
