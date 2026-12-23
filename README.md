@@ -132,3 +132,6 @@ Manuell starten: GitHub → Actions → „Auf Server veröffentlichen“ → Ru
 > **Achtung vor dem echten Start:** In `js/google-bewertungen.js` steht `PLATZHALTER_ANZEIGEN = true`.
 > Solange keine Live-Daten von Google kommen, zeigt das Karussell deshalb als „Beispiel“ markierte Platzhalter.
 > Vor dem Livegang mit eigener Domain: Live-Daten einrichten oder auf `false` setzen.
+
+> **Impressum & Datenschutz** liegen vorübergehend als Entwurf in `_entwurf/` und werden nicht hochgeladen.
+> Vor dem Livegang mit Domain: Daten eintragen, zurück ins Hauptverzeichnis verschieben und im Footer wieder verlinken.

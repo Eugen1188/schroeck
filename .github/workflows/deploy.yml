@@ -51,7 +51,7 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         run: |
           V="${GITHUB_SHA::8}"
-          sed -i "s/?v=dev/?v=$V/g" index.html impressum.html datenschutz.html
+          for f in *.html; do sed -i "s/?v=dev/?v=$V/g" "$f"; done
           grep -c "?v=$V" index.html
 
       - name: Dateien hochladen
