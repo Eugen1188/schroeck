@@ -1010,3 +1010,8 @@ html, body { overflow-x: hidden; }
 @media (max-width: 700px) {
   .is-3d .g-review, .is-3d .g-review.is-center { background: linear-gradient(145deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .3)); }
 }
+
+/* Kontakt ohne Adresskasten: Inhalt mittig statt halbe Seite leer */
+.contact__grid { grid-template-columns: 1fr !important; justify-items: center; text-align: center; }
+.contact__grid > * { max-width: 720px; }
+.contact__phone, .contact__hint { justify-content: center; }

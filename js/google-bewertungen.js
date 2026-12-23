@@ -237,12 +237,13 @@
   // Beispieltexte nur zur Gestaltung – keine echten Kundenbewertungen
   function platzhalter() {
     const b = (name, time, text) => ({ author: name, rating: 5, time: time, text: text, url: null });
+    const lorem = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
     render({ preview: true, rating: 4.9, count: 23, url: null, reviews: [
-      b('Beispielkunde A.', 'vor 2 Wochen', 'Beispieltext: Abfluss in der Küche war komplett dicht. Anruf am Abend, eine Stunde später war jemand da. Sauber gearbeitet und den Preis vorher genannt.'),
-      b('Beispielkunde B.', 'vor 1 Monat', 'Beispieltext: Kamera-Inspektion der Grundleitung. Man hat mir am Monitor genau gezeigt, wo die Wurzeln sitzen. Sehr kompetent und freundlich.'),
-      b('Beispielkunde C.', 'vor 2 Monaten', 'Beispieltext: Schnelle Hilfe am Wochenende, faire Abrechnung ohne versteckte Kosten. Gerne wieder.'),
-      b('Beispielkunde D.', 'vor 3 Monaten', 'Beispieltext: Toilette verstopft, Problem in 30 Minuten gelöst. Alles erklärt und hinterher sauber gemacht.'),
-      b('Beispielkunde E.', 'vor 5 Monaten', 'Beispieltext: Hochdruckspülung im Mehrfamilienhaus. Termin wurde eingehalten, Ergebnis top.')
+      b('Lorem Ipsum', 'vor 2 Wochen', lorem),
+      b('Lorem Ipsum', 'vor 1 Monat', lorem),
+      b('Lorem Ipsum', 'vor 2 Monaten', lorem),
+      b('Lorem Ipsum', 'vor 3 Monaten', lorem),
+      b('Lorem Ipsum', 'vor 5 Monaten', lorem)
     ] });
   }
 
