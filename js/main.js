@@ -99,3 +99,26 @@
     btn.appendChild(roll);
   });
 })();
+
+
+// Häufige Fragen: weiches Auf- und Zuklappen statt Springen
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    const summary = d.querySelector('summary');
+    summary.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (d.dataset.animating) return;
+      d.dataset.animating = '1';
+      const start = d.offsetHeight;
+      const opening = !d.open;
+      if (opening) d.open = true;
+      const end = opening ? d.scrollHeight : summary.offsetHeight;
+      const anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: 300, easing: 'cubic-bezier(.22,.9,.3,1)' });
+      anim.onfinish = function () {
+        if (!opening) d.open = false;
+        delete d.dataset.animating;
+      };
+    });
+  });
+})();
