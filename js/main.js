@@ -20,6 +20,9 @@
     toggle.setAttribute('aria-expanded', String(open));
     toggleLabel.textContent = open ? 'Menü schließen' : 'Menü öffnen';
     menu.classList.toggle('is-open', open);
+    // Menü beginnt genau unter dem Header (Höhe ändert sich beim Scrollen)
+    menu.style.setProperty('--menu-top', nav.getBoundingClientRect().bottom + 'px');
+    document.documentElement.classList.toggle('menu-open', open);
   }
   toggle.addEventListener('click', function () {
     setMenu(toggle.getAttribute('aria-expanded') !== 'true');
